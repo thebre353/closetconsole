@@ -130,7 +130,8 @@ input[type="file"]:focus-visible + .btn { outline: 3px solid var(--accent); outl
 .bar { display: grid; grid-template-columns: 84px minmax(0, 1fr) 34px; align-items: center; gap: 8px; font-size: 13px; }
 .bar .track { height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
 .bar .track i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .3s ease; }
-.notes { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
+.why { padding: 12px 14px; border-radius: 10px; background: var(--sunk); font-size: 14px; display: grid; gap: 6px; }
+.why p { margin: 0; }
 
 /* Dress me */
 .dress { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -289,8 +290,11 @@ form.add { display: grid; gap: 14px; padding: 20px; }
           <div class="score" id="score">--</div>
           <span class="pill" id="verdict"></span>
         </div>
+        <div class="why" id="whyBox" hidden>
+          <div class="label" id="whyLabel">Why this outfit</div>
+          <div id="whyText"></div>
+        </div>
         <div class="bars" id="bars"></div>
-        <ul class="notes" id="notes"></ul>
       </aside>
     </div>
   </section>
@@ -332,7 +336,8 @@ form.add { display: grid; gap: 14px; padding: 20px; }
         </div>
 
         <div class="panel">
-          <div class="minifit"><b id="miniScore">--</b><span class="pill" id="miniVerdict"></span><span class="hint" id="miniNote"></span></div>
+          <div class="minifit"><b id="miniScore">--</b><span class="pill" id="miniVerdict"></span></div>
+          <div class="why" id="miniWhy" hidden></div>
           <div class="row">
             <button class="btn primary" type="button" data-act="decide">Decide for me</button>
             <button class="btn" type="button" data-act="spin">Spin</button>
@@ -824,7 +829,71 @@ function renderFit() {
   $("score").textContent = o.top ? r.total : "--";
   const v = verdictOf(o, r.total); $("verdict").textContent = v[0]; $("verdict").className = v[1];
   $("bars").innerHTML = r.parts.map((p) => '<div class="bar"><span>' + p[0] + '</span><span class="track"><i style="width:' + Math.round(Math.max(0, p[1]) * 100) + '%"></i></span><span class="mono" style="text-align:right">' + Math.round(Math.max(0, p[1]) * p[2]) + "</span></div>").join("");
-  const n = $("notes"); n.innerHTML = ""; r.notes.slice(0, 4).forEach((t) => { const li = document.createElement("li"); li.textContent = t; n.appendChild(li); });
+  fillWhy($("whyText"), explainOutfit(o));
+  $("whyBox").hidden = !o.top;
+  $("whyLabel").textContent = S.decideCount ? "Why I picked this" : "Why this outfit";
+}
+
+/* ---------- outfit explanations ---------- */
+const OCC_PHRASE = { weekend: "the weekend", everyday: "every day", work: "work", night: "a night out" };
+function the(item) { const n = item.name; return "the " + (/^[A-Z][a-z]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n); }
+function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+function joinAnd(a) { return a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+function explainOutfit(o) {
+  if (!o.top) return [];
+  const pieces = outfitPieces(o); const out = [];
+  const isDress = o.top.category === "dress";
+  // Weather
+  if (o.layer && (S.weather === "cold" || S.weather === "cool")) out.push(cap(the(o.layer)) + " over " + the(o.top) + " keeps you warm on a " + S.weather + " day.");
+  else if (!o.layer && S.weather === "cold") out.push("It's cold out, so grab a coat before you leave.");
+  else if (o.layer && S.weather === "warm") out.push("It's warm out, so you can probably leave " + the(o.layer) + " at home.");
+  else if (!o.layer && S.weather === "warm") out.push(cap(the(o.top)) + (isDress ? " is all you need" : " keeps it light") + " for a warm day.");
+  else if (isDress) out.push(cap(the(o.top)) + " does most of the work, so the rest is easy.");
+  // Color
+  const loud = pieces.filter((p) => !NEUTRALS.has(p.color));
+  const neutralCols = [...new Set(pieces.filter((p) => NEUTRALS.has(p.color)).map((p) => p.color.toLowerCase()))];
+  if (!loud.length) out.push("It's all neutrals (" + joinAnd(neutralCols) + "), so everything goes together.");
+  else if (loud.length === 1) out.push(cap(the(loud[0])) + " is your one pop of color" + (neutralCols.length ? " against " + joinAnd(neutralCols) : "") + ".");
+  else {
+    const c1 = loud[0].color, c2 = loud.find((p) => p.color !== c1);
+    if (!c2) out.push("Repeating " + c1.toLowerCase() + " across pieces makes the outfit look planned.");
+    else {
+      let d = Math.abs(hueOf(hexOf(c1)) - hueOf(hexOf(c2.color))); if (d > 180) d = 360 - d;
+      const pair = "The " + c1.toLowerCase() + " and " + c2.color.toLowerCase();
+      if (d < 35) out.push(pair + " sit close on the color wheel, so they blend.");
+      else if (d > 150 && d < 210) out.push(pair + " are opposites on the color wheel, so they make each other stand out.");
+      else out.push(pair + " are a bold mix. Swap one for a neutral if it feels like too much.");
+    }
+  }
+  // Trend
+  let best = null;
+  // A trend named in the piece's own details beats a color-only match.
+  pieces.forEach((p) => trendsFor(p).forEach((t) => {
+    const score = (t.mentions || 0) + (t.words.some((w) => textFor(p).includes(w)) ? 0.5 : 0);
+    if (!best || score > best.score) best = { p, t, score };
+  }));
+  if (best) out.push(cap(the(best.p)) + " ties into " + best.t.name.toLowerCase() + (best.t.mentions ? ", which came up in " + best.t.mentions + " recent article" + (best.t.mentions === 1 ? "" : "s") : ", one of this season's trends") + ".");
+  // Wear history
+  const recent = pieces.filter((p) => { const d = daysSince(p.lastWorn); return d !== null && d < 3; });
+  const never = pieces.filter((p) => !p.lastWorn);
+  const stale = pieces.filter((p) => p.lastWorn).map((p) => ({ p, d: daysSince(p.lastWorn) })).sort((a, b) => b.d - a.d)[0];
+  if (recent.length) out.push("You wore " + the(recent[0]) + " " + (daysSince(recent[0].lastWorn) === 0 ? "today" : "in the last few days") + ", so you might swap it.");
+  else if (never.length) out.push("You haven't worn " + the(never[0]) + " yet. Here's your chance.");
+  else if (stale && stale.d >= 10) out.push("You haven't worn " + the(stale.p) + " in " + stale.d + " days.");
+  // Occasion
+  const occ = OCCASIONS.find((x) => x[0] === S.occasion);
+  const avg = pieces.reduce((a, p) => a + (p.formality || 2), 0) / pieces.length;
+  if (Math.abs(avg - occ[2]) <= 0.5) out.push("It's the right level of dressy for " + OCC_PHRASE[occ[0]] + ".");
+  else if (avg < occ[2]) out.push("It's on the casual side for " + OCC_PHRASE[occ[0]] + ".");
+  else out.push("It's dressier than " + OCC_PHRASE[occ[0]] + " needs, which is never a bad thing.");
+  // Out-of-season pieces go first
+  const off = pieces.find((p) => !seasonOK(p));
+  if (off) out.unshift("Heads up: " + the(off) + " is usually a " + joinAnd((off.seasons || []).map((x) => SEASON_LABEL[x].toLowerCase())) + " piece.");
+  return out.slice(0, 4);
+}
+function fillWhy(el, lines) {
+  el.textContent = "";
+  lines.forEach((t) => { const p = document.createElement("p"); p.textContent = t; el.appendChild(p); });
 }
 
 /* ---------- dress me ---------- */
@@ -868,7 +937,8 @@ function renderDress() {
   const r = scoreOutfit(o); const v = verdictOf(o, r.total);
   $("miniScore").textContent = o.top ? r.total : "--";
   $("miniVerdict").textContent = v[0]; $("miniVerdict").className = v[1];
-  $("miniNote").textContent = r.notes[0] || "";
+  fillWhy($("miniWhy"), explainOutfit(o));
+  $("miniWhy").hidden = !o.top;
 }
 function renderRack(o) {
   const p = pool(S.active); const cur = o[S.active];
@@ -1010,7 +1080,7 @@ function decide() {
   setDecideLabel(left ? "Not feeling it" : "Decide for me");
   setDecideNote(left ? "Pick " + S.decideCount + " of 3. You get " + left + " more reroll" + (left === 1 ? "" : "s") + ", then the console's choice stands." : "That's the final pick. Hit Wear this today and go.");
 }
-function resetDecide() { S.rejected = []; S.decideCount = 0; setDecideLabel("Decide for me"); setDecideNote(""); }
+function resetDecide() { S.rejected = []; S.decideCount = 0; setDecideLabel("Decide for me"); setDecideNote(""); if ($("whyLabel")) $("whyLabel").textContent = "Why this outfit"; }
 
 async function wear() {
   const pieces = outfitPieces(current()); if (!pieces.length) return;
