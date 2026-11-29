@@ -168,7 +168,7 @@ input[type="file"]:focus-visible + .btn { outline: 3px solid var(--accent); outl
 .checker { background-color: var(--panel); background-image: linear-gradient(45deg, var(--sunk) 25%, transparent 25%), linear-gradient(-45deg, var(--sunk) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--sunk) 75%), linear-gradient(-45deg, transparent 75%, var(--sunk) 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; }
 
 /* Closet */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .stat { padding: 12px 14px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); }
 .stat b { display: block; font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -225,6 +225,28 @@ form.add { display: grid; gap: 14px; padding: 20px; }
 .sources a { color: var(--accent); }
 
 .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-weight: 500; z-index: 20; max-width: calc(100vw - 32px); }
+.banner.warn { border-style: solid; border-color: var(--accent); background: var(--panel); }
+.card .loc { font-size: 13px; }
+.card .loc span { color: var(--muted); }
+.seg.laundry button { font-size: 12px; padding: 4px 10px; }
+.tag.hard { background: var(--bad); color: var(--bg); font-weight: 700; }
+.rack button.dirty { opacity: .55; }
+.locsel { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 13px; }
+.settings { padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.settings summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+.settings > div { display: grid; gap: 12px; margin-top: 12px; }
+.sgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 8px 12px; align-items: center; font-size: 14px; }
+@media (max-width: 520px) { .sgrid { grid-template-columns: minmax(0, 1fr); } }
+.sgrid input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
+.checkrow { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.email-set { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.email-set a { color: var(--accent); }
+.donate { padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); display: grid; gap: 6px; }
+.donate h3 { font-size: 18px; }
+.drow { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.drow .nm { font-weight: 700; }
+.drow .meta { font-size: 13px; color: var(--muted); }
+@media (max-width: 520px) { .drow { grid-template-columns: 52px minmax(0, 1fr); } .drow .row { grid-column: 1 / -1; } }
 .empty-note { color: var(--muted); padding: 20px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); }
 @media (prefers-reduced-motion: reduce) { .reel.spin .piece, .swipe-flash { animation: none; } .bar .track i { transition: none; } }
 </style>
@@ -250,6 +272,14 @@ form.add { display: grid; gap: 14px; padding: 20px; }
   <div class="banner" id="modeBanner" hidden>
     <p id="modeText"></p>
     <div class="row" id="modeActions"></div>
+  </div>
+
+  <div class="banner warn" id="lowBanner" role="status" hidden>
+    <p id="lowText"></p>
+    <div class="row">
+      <button class="btn primary" type="button" id="laundryDone" hidden>Laundry's done</button>
+      <button class="btn" type="button" id="dcDone" hidden>Picked up dry cleaning</button>
+    </div>
   </div>
 
   <nav class="tabs" role="tablist">
@@ -353,8 +383,34 @@ form.add { display: grid; gap: 14px; padding: 20px; }
   <section id="view-closet" role="tabpanel" aria-labelledby="tab-closet" hidden>
     <div style="display:grid;gap:16px">
       <div class="stats" id="stats"></div>
+      <div class="donate" id="donatePanel" hidden>
+        <h3>Keep or donate?</h3>
+        <p class="hint">These pieces don't go with much else you own. Keep them, or move them to the donate pile.</p>
+        <div id="donateList"></div>
+      </div>
+      <details class="settings" id="settingsPanel">
+        <summary>Laundry and alerts</summary>
+        <div>
+          <div class="sgrid">
+            <label for="sTops">Warn me when clean tops drop below</label><input type="number" id="sTops" min="0" max="50" inputmode="numeric">
+            <label for="sBottoms">Warn me when clean bottoms drop below</label><input type="number" id="sBottoms" min="0" max="50" inputmode="numeric">
+          </div>
+          <label class="checkrow"><input type="checkbox" id="sAuto"> Put tops, bottoms and dresses in the hamper when I wear them</label>
+      <div class="email-set">
+        <span class="label">Email alerts</span>
+        <p class="hint">The app can email you when it sees you're running low, at most once a day. It can only check while the app is open, because this site has no server. Emails go through <a href="https://www.emailjs.com/" target="_blank" rel="noopener">EmailJS</a>, which is free for up to 200 emails a month. Create an account, add an email service, and make a template whose To field is {{to_email}}, subject is {{subject}} and message is {{message}}. Then paste the three IDs here.</p>
+        <div class="sgrid">
+          <label for="sEmail">Your email</label><input type="email" id="sEmail" autocomplete="email">
+          <label for="sSvc">EmailJS service ID</label><input type="text" id="sSvc" autocomplete="off">
+          <label for="sTpl">EmailJS template ID</label><input type="text" id="sTpl" autocomplete="off">
+          <label for="sKey">EmailJS public key</label><input type="text" id="sKey" autocomplete="off">
+        </div>
+        <div class="row"><button class="btn small" type="button" id="sTest">Send a test email</button><span class="hint">Your email and these IDs are saved only in this browser.</span></div>
+      </div>
+        </div>
+      </details>
       <div class="row" style="justify-content:space-between">
-        <div class="filters" id="catFilters"></div>
+        <div class="row"><div class="filters" id="catFilters"></div><select id="locFilter" class="locsel" aria-label="Filter by location"></select></div>
         <div class="row">
           <button class="btn" type="button" id="backupBtn">Back up closet</button>
           <input type="file" id="restoreFile" accept="application/json,.json" class="vh">
@@ -422,6 +478,15 @@ form.add { display: grid; gap: 14px; padding: 20px; }
         <label class="label" for="fForm">Dressiness</label>
         <select id="fForm"><option value="1">Casual</option><option value="2" selected>Smart</option><option value="3">Dressy</option></select>
       </div>
+      <div class="field">
+        <label class="label" for="fLoc">Where it lives</label>
+        <input type="text" id="fLoc" maxlength="40" list="locList" placeholder="Left rail, Drawer 2, Jewelry box">
+        <datalist id="locList"></datalist>
+      </div>
+      <div class="field">
+        <label class="label" for="fLaundry">Laundry</label>
+        <select id="fLaundry"><option value="clean">Clean</option><option value="hamper">In the hamper</option><option value="dryclean">Needs dry cleaning</option></select>
+      </div>
     </div>
     <div class="field">
       <span class="label">Color</span>
@@ -457,8 +522,13 @@ const COLORS = [
 const NEUTRALS = new Set(["Black", "White", "Cream", "Grey", "Navy", "Camel", "Brown", "Denim", "Silver"]);
 const LIGHT_COLORS = new Set(["White", "Cream", "Yellow", "Pistachio", "Silver", "Pink", "Lavender", "Camel", "Gold"]);
 const CATS = [
-  ["layer", "Layer"], ["top", "Top"], ["bottom", "Bottom"], ["dress", "Dress"], ["shoes", "Shoes"], ["accessory", "Accessory"]
+  ["layer", "Layer"], ["top", "Top"], ["bottom", "Bottom"], ["dress", "Dress"], ["shoes", "Shoes"], ["accessory", "Accessory"], ["earrings", "Earrings"]
 ];
+const LAUNDRY = [["clean", "Clean"], ["hamper", "Hamper"], ["dryclean", "Dry clean"]];
+const LAUNDRY_LABEL = { clean: "Clean", hamper: "In the hamper", dryclean: "Needs dry cleaning" };
+const WASHABLE = new Set(["layer", "top", "bottom", "dress", "accessory"]);
+const AUTO_HAMPER = new Set(["top", "bottom", "dress"]);
+const LOCATIONS = ["Left rail", "Right rail", "Top shelf", "Drawer 1", "Drawer 2", "Shoe rack", "Hall closet", "Jewelry box"];
 const SEASONS = ["winter", "spring", "summer", "fall"];
 const SEASON_LABEL = { winter: "Winter", spring: "Spring", summer: "Summer", fall: "Fall" };
 const WEATHER = [["cold", "Cold"], ["cool", "Cool"], ["mild", "Mild"], ["warm", "Warm"]];
@@ -478,24 +548,28 @@ let TRENDS = [
 ];
 
 const EXAMPLES = [
-  ["Camel wool coat", "layer", "Camel", 3, 2, ["fall", "winter"], ["wool", "double-breasted"]],
-  ["Black leather jacket", "layer", "Black", 2, 1, ["fall", "spring"], ["leather", "studded"]],
-  ["Shearling-collar jacket", "layer", "Brown", 3, 1, ["winter"], ["shearling"]],
-  ["Cream cable knit sweater", "top", "Cream", 3, 1, ["fall", "winter"], ["cable", "knit"]],
-  ["White crew tee", "top", "White", 1, 1, ["spring", "summer", "fall"], ["cotton"]],
-  ["Navy striped top", "top", "Navy", 1, 1, ["spring", "fall"], ["striped"]],
-  ["Pink cashmere cardigan", "top", "Pink", 2, 2, ["fall", "winter", "spring"], ["cashmere", "cardigan"]],
-  ["Black lace blouse", "top", "Black", 1, 3, ["fall", "winter"], ["lace"]],
-  ["Dark wash jeans", "bottom", "Denim", 2, 1, ["fall", "winter", "spring"], ["straight leg"]],
-  ["Grey slouchy trousers", "bottom", "Grey", 2, 2, ["fall", "winter", "spring"], ["slouchy", "tailored"]],
-  ["Plaid mini skirt", "bottom", "Red", 2, 2, ["fall", "winter"], ["plaid", "pleated"]],
-  ["Brown suede midi skirt", "bottom", "Brown", 2, 2, ["fall"], ["suede"]],
-  ["Black knit midi dress", "dress", "Black", 2, 2, ["fall", "winter"], ["knit"]],
-  ["Chocolate knee boots", "shoes", "Brown", 3, 2, ["fall", "winter"], ["knee boots", "leather"]],
-  ["White sneakers", "shoes", "White", 1, 1, ["spring", "summer", "fall"], ["leather"]],
-  ["Black loafers", "shoes", "Black", 2, 2, ["fall", "winter", "spring"], ["leather"]],
-  ["Pistachio beanie", "accessory", "Pistachio", 3, 1, ["winter"], ["beanie", "knit"]]
-].map((r, i) => ({ id: "ex" + i, name: r[0], category: r[1], color: r[2], warmth: r[3], formality: r[4], seasons: r[5], tags: r[6], wears: (i * 7) % 5, lastWorn: i % 3 ? isoDaysAgo((i * 5) % 23 + 1) : null, photo: null, example: true }));
+  ["Camel wool coat", "layer", "Camel", 3, 2, ["fall", "winter"], ["wool", "double-breasted"], "Hall closet", "clean"],
+  ["Black leather jacket", "layer", "Black", 2, 1, ["fall", "spring"], ["leather", "studded"], "Hall closet", "clean"],
+  ["Shearling-collar jacket", "layer", "Brown", 3, 1, ["winter"], ["shearling"], "Hall closet", "clean"],
+  ["Cream cable knit sweater", "top", "Cream", 3, 1, ["fall", "winter"], ["cable", "knit"], "Drawer 1", "clean"],
+  ["White crew tee", "top", "White", 1, 1, ["spring", "summer", "fall"], ["cotton"], "Drawer 1", "hamper"],
+  ["Navy striped top", "top", "Navy", 1, 1, ["spring", "fall"], ["striped"], "Left rail", "clean"],
+  ["Pink cashmere cardigan", "top", "Pink", 2, 2, ["fall", "winter", "spring"], ["cashmere", "cardigan"], "Drawer 1", "clean"],
+  ["Black lace blouse", "top", "Black", 1, 3, ["fall", "winter"], ["lace"], "Left rail", "dryclean"],
+  ["Dark wash jeans", "bottom", "Denim", 2, 1, ["fall", "winter", "spring"], ["straight leg"], "Drawer 2", "clean"],
+  ["Grey slouchy trousers", "bottom", "Grey", 2, 2, ["fall", "winter", "spring"], ["slouchy", "tailored"], "Left rail", "clean"],
+  ["Plaid mini skirt", "bottom", "Red", 2, 2, ["fall", "winter"], ["plaid", "pleated"], "Left rail", "clean"],
+  ["Brown suede midi skirt", "bottom", "Brown", 2, 2, ["fall"], ["suede"], "Left rail", "clean"],
+  ["Lavender sequin mini skirt", "bottom", "Lavender", 1, 3, ["summer"], ["sequins"], "Right rail", "clean", { wears: 0, lastWorn: null }],
+  ["Black knit midi dress", "dress", "Black", 2, 2, ["fall", "winter"], ["knit"], "Right rail", "clean"],
+  ["Chocolate knee boots", "shoes", "Brown", 3, 2, ["fall", "winter"], ["knee boots", "leather"], "Shoe rack", "clean"],
+  ["White sneakers", "shoes", "White", 1, 1, ["spring", "summer", "fall"], ["leather"], "Shoe rack", "clean"],
+  ["Black loafers", "shoes", "Black", 2, 2, ["fall", "winter", "spring"], ["leather"], "Shoe rack", "clean"],
+  ["Pistachio beanie", "accessory", "Pistachio", 3, 1, ["winter"], ["beanie", "knit"], "Top shelf", "clean"],
+  ["Gold hoops", "earrings", "Gold", 1, 2, [], ["hoops"], "Jewelry box", "clean"],
+  ["Pearl studs", "earrings", "White", 1, 3, [], ["pearl", "studs"], "Jewelry box", "clean"],
+  ["Silver drop earrings", "earrings", "Silver", 1, 3, [], ["drop"], "Jewelry box", "clean"]
+].map((r, i) => Object.assign({ id: "ex" + i, name: r[0], category: r[1], color: r[2], warmth: r[3], formality: r[4], seasons: r[5], tags: r[6], location: r[7], laundry: r[8], decision: null, wears: (i * 7) % 5, lastWorn: i % 3 ? isoDaysAgo((i * 5) % 23 + 1) : null, photo: null, example: true }, r[9] || {}));
 
 function isoDaysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString(); }
 
@@ -509,11 +583,12 @@ const SHAPES = {
   pants:   { vb: "0 0 100 100", d: "M24 2 L76 2 L84 98 L58 98 L50 28 L42 98 L16 98 Z", box: [50, 72, 32, 44] },
   skirt:   { vb: "0 0 100 64", d: "M30 2 L70 2 L90 62 L10 62 Z", box: [50, 61, 38, 20] },
   shorts:  { vb: "0 0 100 50", d: "M22 2 L78 2 L86 48 L56 48 L50 24 L44 48 L14 48 Z", box: [50, 58, 34, 14] },
-  boots:   { vb: "0 0 100 60", d: "M8 2 L30 2 L30 44 L44 50 L44 58 L6 58 Z M70 2 L92 2 L94 58 L56 58 L56 50 L70 44 Z", box: [50, 87, 34, 18] },
-  shoes:   { vb: "0 0 100 30", d: "M4 12 Q12 4 24 8 L44 18 L44 28 L4 28 Z M96 12 Q88 4 76 8 L56 18 L56 28 L96 28 Z", box: [50, 95, 34, 6] },
+  boots:   { vb: "0 0 100 60", d: "M12 2 L36 2 L37 42 Q42 50 39 58 L9 58 Q6 50 11 42 Z M64 2 L88 2 L89 42 Q94 50 91 58 L61 58 Q58 50 63 42 Z", extra: '<path d="M14 2 L34 2 L34 6 L14 6 Z M66 2 L86 2 L86 6 L66 6 Z" fill="rgba(0,0,0,.28)"/>', box: [50, 87, 34, 18] },
+  shoes:   { vb: "0 0 100 30", d: "M6 28 Q4 6 22 4 Q40 6 38 28 Z M62 28 Q60 6 78 4 Q96 6 94 28 Z", extra: '<path d="M13 11 Q22 6 31 11 Q22 16 13 11 Z M69 11 Q78 6 87 11 Q78 16 69 11 Z" fill="rgba(0,0,0,.3)"/>', box: [50, 95, 34, 6] },
   hat:     { vb: "0 0 100 64", d: "M18 52 Q18 6 50 6 Q82 6 82 52 Z M14 48 L86 48 L86 62 L14 62 Z", box: [50, 7, 22, 11] },
   bag:     { vb: "0 0 100 90", d: "M30 30 Q30 4 50 4 Q70 4 70 30 L66 30 Q66 10 50 10 Q34 10 34 30 Z M14 30 L86 30 L80 88 L20 88 Z", box: [76, 54, 18, 16] },
-  scarf:   { vb: "0 0 100 100", d: "M20 4 L80 4 L80 20 L62 26 L62 96 L44 96 L44 26 L20 20 Z", box: [50, 27, 22, 26] }
+  scarf:   { vb: "0 0 100 100", d: "M20 4 L80 4 L80 20 L62 26 L62 96 L44 96 L44 26 L20 20 Z", box: [50, 27, 22, 26] },
+  earrings: { vb: "0 0 100 30", d: "M10 2 L15 10 L10 28 L5 10 Z M90 2 L95 10 L90 28 L85 10 Z", box: [50, 10, 15, 5] }
 };
 const MANNEQUIN = '<svg class="mannequin" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="150" cy="30" r="20" fill="var(--figure)"/><path fill="var(--figure)" d="M142 48 L158 48 L158 60 Q200 62 208 76 L222 200 L210 204 L192 106 L190 190 Q196 210 192 228 L180 388 L158 388 L152 240 L148 240 L142 388 L120 388 L108 228 Q104 210 110 190 L108 106 L90 204 L78 200 L92 76 Q100 62 142 60 Z"/></svg>';
 
@@ -526,8 +601,8 @@ const S = {
   mode: "loading",  // "db" | "local" | "loading"
   filter: "all",
   editing: null,
-  reels: { layer: -1, top: -1, bottom: -1, shoes: -1, accessory: -1 },
-  locks: { layer: false, top: false, bottom: false, shoes: false },
+  reels: { layer: -1, top: -1, bottom: -1, shoes: -1, accessory: -1, earrings: -1 },
+  locks: { layer: false, top: false, bottom: false, shoes: false, earrings: false },
   rejected: [],
   decideCount: 0,
   active: "top",
@@ -696,6 +771,7 @@ function shapeFor(item) {
     case "dress": return "dress";
     case "bottom": return /skirt/.test(t) ? "skirt" : /shorts/.test(t) ? "shorts" : "pants";
     case "shoes": return /boot/.test(t) ? "boots" : "shoes";
+    case "earrings": return "earrings";
     default: return /bag|purse|tote/.test(t) ? "bag" : /scarf/.test(t) ? "scarf" : "hat";
   }
 }
@@ -716,8 +792,9 @@ const ICON = {
   top: '<path d="M8 4l4 2 4-2 5 4-3 3-2-1v10H8V10l-2 1-3-3z"/>',
   bottom: '<path d="M7 3h10l1 18h-4l-2-11-2 11H6z"/>',
   dress: '<path d="M9 3h6l-1 5 5 13H5l5-13z"/>',
-  shoes: '<path d="M3 15c0-3 1-6 3-6l2 3c2 1 6 1 9 2s4 2 4 4v1H3z"/>',
-  accessory: '<path d="M5 15c0-4 3-8 7-8s7 4 7 8zM3 15h18v3H3z"/>'
+  shoes: '<path d="M4 19c0-7 1.5-11 3.8-11s3.7 4 3.7 11zM12.5 19c0-7 1.5-11 3.8-11s3.7 4 3.7 11z"/>',
+  accessory: '<path d="M5 15c0-4 3-8 7-8s7 4 7 8zM3 15h18v3H3z"/>',
+  earrings: '<circle cx="8" cy="7" r="2"/><path d="M8 9l-2 6h4z"/><circle cx="16" cy="7" r="2"/><path d="M16 9l-2 6h4z"/>'
 };
 function swatchHTML(item) {
   if (!item) return '<span class="sw" style="background:var(--sunk)"></span>';
@@ -767,7 +844,8 @@ function scoreOutfit(o) {
   pieces.filter((p) => { const dd = daysSince(p.lastWorn); return dd !== null && dd < 3; })
     .forEach((p) => notes.push("You wore the " + p.name.toLowerCase() + " " + (daysSince(p.lastWorn) === 0 ? "today" : "recently") + "."));
   const parts = [["Season", season, 25], ["Weather", weather, 20], ["Color", color, 20], ["Occasion", occasion, 15], ["Trend", trend, 10], ["Freshness", fresh, 10]];
-  const total = Math.round(parts.reduce((a, p) => a + Math.max(0, p[1]) * p[2], 0));
+  let total = Math.round(parts.reduce((a, p) => a + Math.max(0, p[1]) * p[2], 0));
+  if (pieces.some((p) => !isClean(p))) total = Math.round(total * 0.6);
   return { total, parts, notes };
 }
 function verdictOf(o, total) {
@@ -778,12 +856,12 @@ function verdictOf(o, total) {
 }
 
 /* ---------- reels ---------- */
-const REELS = [["layer", "Layer"], ["top", "Top / dress"], ["bottom", "Bottom"], ["shoes", "Shoes"]];
-const DRESS_SLOTS = [["accessory", "Extra"], ["layer", "Layer"], ["top", "Top / dress"], ["bottom", "Bottom"], ["shoes", "Shoes"]];
-const OPTIONAL = new Set(["layer", "bottom", "accessory"]);
-const ZORDER = { bottom: 1, shoes: 2, top: 3, layer: 4, accessory: 5 };
+const REELS = [["layer", "Layer"], ["top", "Top / dress"], ["bottom", "Bottom"], ["shoes", "Shoes"], ["earrings", "Earrings"]];
+const DRESS_SLOTS = [["earrings", "Earrings"], ["accessory", "Extra"], ["layer", "Layer"], ["top", "Top / dress"], ["bottom", "Bottom"], ["shoes", "Shoes"]];
+const OPTIONAL = new Set(["layer", "bottom", "accessory", "earrings"]);
+const ZORDER = { bottom: 1, shoes: 2, top: 3, layer: 4, accessory: 5, earrings: 6 };
 function pool(slot) {
-  const it = shown();
+  const it = shown().filter((i) => i.decision !== "donate");
   if (slot === "top") return it.filter((i) => i.category === "top" || i.category === "dress");
   return it.filter((i) => i.category === slot);
 }
@@ -793,6 +871,9 @@ function current() {
   if (o.top && o.top.category === "dress") o.bottom = null;
   return o;
 }
+function metaFor(item) {
+  return [isClean(item) ? null : LAUNDRY_LABEL[item.laundry], item.location || null, item.color, trendsFor(item).length ? "on trend" : null, item.lastWorn ? "worn " + rel(item.lastWorn) : "not worn yet"].filter(Boolean).join(" · ");
+}
 function rel(iso) { const dd = daysSince(iso); return dd === 0 ? "today" : dd === 1 ? "yesterday" : dd + "d ago"; }
 function renderReels(spinning) {
   const o = current();
@@ -801,7 +882,7 @@ function renderReels(spinning) {
     const p = pool(slot); const item = o[slot];
     const dressSkip = slot === "bottom" && o.top && o.top.category === "dress";
     const el = document.createElement("div"); el.className = "reel" + (spinning && !S.locks[slot] ? " spin" : "");
-    const meta = item ? [item.color].concat(trendsFor(item).length ? ["on trend"] : [], item.lastWorn ? "worn " + rel(item.lastWorn) : "not worn yet").join(" · ") : "";
+    const meta = item ? metaFor(item) : "";
     el.innerHTML =
       '<span class="slot-name">' + label + "</span>" +
       '<button type="button" class="arrow" aria-label="Previous ' + label + '" data-slot="' + slot + '" data-dir="-1">&#8249;</button>' +
@@ -873,6 +954,7 @@ function explainOutfit(o) {
     if (!best || score > best.score) best = { p, t, score };
   }));
   if (best) out.push(cap(the(best.p)) + " ties into " + best.t.name.toLowerCase() + (best.t.mentions ? ", which came up in " + best.t.mentions + " recent article" + (best.t.mentions === 1 ? "" : "s") : ", one of this season's trends") + ".");
+  if (o.earrings) out.push("Finish with " + the(o.earrings) + ".");
   // Wear history
   const recent = pieces.filter((p) => { const d = daysSince(p.lastWorn); return d !== null && d < 3; });
   const never = pieces.filter((p) => !p.lastWorn);
@@ -889,7 +971,12 @@ function explainOutfit(o) {
   // Out-of-season pieces go first
   const off = pieces.find((p) => !seasonOK(p));
   if (off) out.unshift("Heads up: " + the(off) + " is usually a " + joinAnd((off.seasons || []).map((x) => SEASON_LABEL[x].toLowerCase())) + " piece.");
-  return out.slice(0, 4);
+  const dirty = pieces.concat(o.earrings ? [o.earrings] : []).filter((p) => !isClean(p));
+  if (dirty.length) {
+    const dc = dirty.every((p) => p.laundry === "dryclean");
+    out.unshift(cap(joinAnd(dirty.map(the))) + (dirty.length === 1 ? (dc ? " needs" : " is") : (dc ? " need" : " are")) + (dc ? " dry cleaning, so swap " : " in the hamper, so swap ") + (dirty.length === 1 ? "it" : "them") + (dc ? " for now." : " or run a load of laundry."));
+  }
+  return out.slice(0, 5);
 }
 function fillWhy(el, lines) {
   el.textContent = "";
@@ -926,7 +1013,7 @@ function renderDress() {
   const a = o[S.active];
   const dressSkip = S.active === "bottom" && o.top && o.top.category === "dress";
   $("activeName").textContent = a ? a.name : dressSkip ? "Covered by the dress" : pool(S.active).length ? "Nothing on" : "No " + label.toLowerCase() + " pieces yet";
-  $("activeMeta").textContent = a ? [a.color].concat(trendsFor(a).slice(0, 1).map((t) => t.name), a.example ? ["example"] : []).join(" · ") : "Swipe or tap the rack to choose";
+  $("activeMeta").textContent = a ? metaFor(a) + (a.example ? " · example" : "") : "Swipe or tap the rack to choose";
 
   ["fitSize", "fitRot", "fitReset"].forEach((id) => ($(id).disabled = !a));
   if (a) { const f = fitOf(a); $("fitSize").value = Math.round(f.s * 100); $("fitRot").value = Math.round(f.r); }
@@ -945,7 +1032,7 @@ function renderRack(o) {
   let h = OPTIONAL.has(S.active) ? '<button type="button" data-rack="-1" aria-pressed="' + !cur + '"><span class="art">&#8212;</span><span class="rn">None</span></button>' : "";
   h += p.map((it, i) => {
     const url = photoUrl(it);
-    return '<button type="button" data-rack="' + i + '" aria-pressed="' + (cur === it) + '" title="' + esc(it.name) + '"><span class="art' + (url ? " checker" : "") + '">' +
+    return '<button type="button" data-rack="' + i + '" aria-pressed="' + (cur === it) + '" title="' + esc(it.name + (isClean(it) ? "" : " (" + LAUNDRY_LABEL[it.laundry].toLowerCase() + ")")) + '"' + (isClean(it) ? "" : ' class="dirty"') + '><span class="art' + (url ? " checker" : "") + '">' +
       (url ? '<img alt="" src="' + esc(url) + '">' : garmentSVG(it, false)) + '</span><span class="rn">' + esc(it.name) + "</span></button>";
   }).join("");
   h += '<button type="button" data-addslot="' + S.active + '"><span class="art">+</span><span class="rn">Add a piece</span></button>';
@@ -1039,12 +1126,18 @@ $("meRemove").onclick = async () => { await idb.del("me"); setMe(null); toast("Y
 
 /* ---------- spin / decide ---------- */
 function randomPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-function candidates(slot) { const p = pool(slot).filter(seasonOK); return p.length ? p : pool(slot); }
+function isClean(i) { return !WASHABLE.has(i.category) || (i.laundry || "clean") === "clean"; }
+function candidates(slot) { const all = pool(slot).filter(isClean); const p = all.filter(seasonOK); return p.length ? p : all; }
 function buildOutfit(fixed) {
   const o = Object.assign({}, fixed);
   if (!("top" in o)) o.top = randomPick(candidates("top")) || null;
   if (!("bottom" in o)) o.bottom = o.top && o.top.category === "dress" ? null : randomPick(candidates("bottom")) || null;
   if (!("shoes" in o)) o.shoes = randomPick(candidates("shoes")) || null;
+  if (!("earrings" in o)) {
+    const tf = OCCASIONS.find((x) => x[0] === S.occasion)[2];
+    const e = candidates("earrings").filter((x) => Math.abs((x.formality || 2) - tf) <= 1);
+    o.earrings = e.length ? randomPick(e) : null;
+  }
   if (!("layer" in o)) { const l = candidates("layer"); o.layer = (S.weather === "warm" ? null : S.weather === "mild" ? (Math.random() < 0.4 ? randomPick(l) : null) : randomPick(l)) || null; }
   return o;
 }
@@ -1083,43 +1176,176 @@ function decide() {
 function resetDecide() { S.rejected = []; S.decideCount = 0; setDecideLabel("Decide for me"); setDecideNote(""); if ($("whyLabel")) $("whyLabel").textContent = "Why this outfit"; }
 
 async function wear() {
-  const pieces = outfitPieces(current()); if (!pieces.length) return;
+  const o = current(); const pieces = outfitPieces(o).concat(o.earrings ? [o.earrings] : []);
+  if (!pieces.length) return;
   if (usingExamples()) { toast("These are example pieces. Add your own to track what you wear."); return; }
-  const now = new Date().toISOString();
-  for (const p of pieces) await saveItem(p.id, { wears: (p.wears || 0) + 1, lastWorn: now }, true);
-  toast("Logged. Have a good day.");
+  const now = new Date().toISOString(); let hampered = 0;
+  for (const p of pieces) {
+    const patch = { wears: (p.wears || 0) + 1, lastWorn: now };
+    if (S.settings.autoHamper && AUTO_HAMPER.has(p.category)) { patch.laundry = "hamper"; hampered++; }
+    await saveItem(p.id, patch, true);
+  }
+  toast("Logged. " + (hampered ? hampered + " piece" + (hampered === 1 ? " went" : "s went") + " to the hamper." : "Have a good day."));
   resetDecide();
 }
 
 /* ---------- closet ---------- */
+function activeItems() { return shown().filter((i) => i.decision !== "donate"); }
+function seasonsOverlap(a, b) { const x = a.seasons || [], y = b.seasons || []; return !x.length || !y.length || x.some((v) => y.includes(v)); }
+function colorsGo(a, b) {
+  if (NEUTRALS.has(a.color) || NEUTRALS.has(b.color)) return true;
+  let d = Math.abs(hueOf(hexOf(a.color)) - hueOf(hexOf(b.color))); if (d > 180) d = 360 - d;
+  return d < 45 || (d > 140 && d < 220);
+}
+function goesWith(a, b) { return a.id !== b.id && seasonsOverlap(a, b) && Math.abs((a.formality || 2) - (b.formality || 2)) <= 1 && colorsGo(a, b); }
+const PARTNER_RULES = {
+  top: { cats: ["bottom"], one: "bottom", many: "bottoms", min: 2 },
+  bottom: { cats: ["top"], one: "top", many: "tops", min: 2 },
+  dress: { cats: ["shoes", "layer"], one: "pair of shoes or layer", many: "shoes or layers", min: 2 },
+  layer: { cats: ["top", "dress"], one: "top or dress", many: "tops or dresses", min: 2 },
+  shoes: { cats: ["top", "bottom", "dress"], one: "piece", many: "pieces", min: 3 }
+};
+function styleCheck(item, active) {
+  const r = PARTNER_RULES[item.category]; if (!r) return null;
+  const n = active.filter((o) => r.cats.includes(o.category) && goesWith(item, o)).length;
+  if (n >= r.min) return null;
+  return (n === 0 ? "Doesn't go with any " + r.many + " you own." : "Only goes with " + n + " " + (n === 1 ? r.one : r.many) + " you own.") + (item.wears ? "" : " Never worn.");
+}
 function renderStats() {
-  const it = shown();
+  const it = activeItems();
   const stat = (n, l) => '<div class="stat"><b>' + n + "</b><span>" + esc(l) + "</span></div>";
   $("stats").innerHTML =
     stat(it.length, "pieces" + (usingExamples() ? " (examples)" : "")) +
-    stat(it.filter(seasonOK).length, "wearable this " + SEASON_LABEL[S.season].toLowerCase()) +
-    stat(it.filter((i) => trendsFor(i).length).length, "match a current trend") +
-    stat(it.filter((i) => !i.wears).length, "never worn");
+    stat(it.filter((i) => isClean(i) && seasonOK(i)).length, "clean and in season") +
+    stat(it.filter((i) => !isClean(i)).length, "in the wash") +
+    stat(it.filter((i) => !i.wears).length, "never worn") +
+    stat(it.filter((i) => i.decision !== "keep" && styleCheck(i, it)).length, "hard to style");
 }
 function renderFilters() {
-  const opts = [["all", "All"], ["season", "In season"]].concat(CATS);
+  const opts = [["all", "All"], ["season", "In season"], ["wash", "In the wash"]].concat(CATS, [["donate", "Donate pile"]]);
   $("catFilters").innerHTML = opts.map(([k, l]) => '<button type="button" data-filter="' + k + '" aria-pressed="' + (S.filter === k) + '">' + l + "</button>").join("");
+  const locs = [...new Set(shown().map((i) => i.location).filter(Boolean))].sort();
+  if (S.loc && !locs.includes(S.loc)) S.loc = "";
+  $("locFilter").innerHTML = '<option value="">All locations</option>' + locs.map((l) => '<option value="' + esc(l) + '"' + (S.loc === l ? " selected" : "") + ">" + esc(l) + "</option>").join("");
+}
+function renderDonate() {
+  const active = activeItems();
+  const hard = active.filter((i) => i.decision !== "keep").map((i) => ({ i, why: styleCheck(i, active) })).filter((x) => x.why);
+  $("donatePanel").hidden = !hard.length;
+  $("donateList").innerHTML = hard.map(({ i, why }) =>
+    '<div class="drow">' + swatchHTML(i) + '<div class="txt"><div class="nm">' + esc(i.name) + '</div><div class="meta">' + esc(why) + "</div></div>" +
+    '<div class="row"><button class="btn small" type="button" data-keep="' + esc(i.id) + '">Keep</button><button class="btn small" type="button" data-donate="' + esc(i.id) + '">Donate</button></div></div>').join("");
 }
 function renderCloset() {
-  renderStats(); renderFilters();
-  let it = shown();
+  renderStats(); renderFilters(); renderDonate(); renderLowStock();
+  const all = shown(); const active = activeItems();
+  let it = S.filter === "donate" ? all.filter((i) => i.decision === "donate") : active;
   if (S.filter === "season") it = it.filter(seasonOK);
-  else if (S.filter !== "all") it = it.filter((i) => i.category === S.filter);
+  else if (S.filter === "wash") it = it.filter((i) => !isClean(i));
+  else if (S.filter !== "all" && S.filter !== "donate") it = it.filter((i) => i.category === S.filter);
+  if (S.loc) it = it.filter((i) => i.location === S.loc);
   const g = $("closetGrid");
-  if (!it.length) { g.innerHTML = '<div class="empty-note">Nothing here yet.</div>'; return; }
+  if (!it.length) { g.innerHTML = '<div class="empty-note">' + (S.filter === "donate" ? "The donate pile is empty." : S.filter === "wash" ? "Everything is clean." : "Nothing here yet.") + "</div>"; return; }
   g.innerHTML = it.map((i) => {
     const tr = trendsFor(i);
-    return '<div class="card"><div class="piece">' + swatchHTML(i) + '<div class="txt"><div class="nm">' + esc(i.name) + '</div><div class="meta">' + esc(CATS.find((c) => c[0] === i.category)[1] + " · " + i.color + " · " + (i.seasons && i.seasons.length ? i.seasons.map((s) => SEASON_LABEL[s]).join("/") : "All year")) + "</div></div></div>" +
-      '<div class="tags">' + (i.example ? '<span class="tag ex">example</span>' : "") + tr.map((t) => '<span class="tag trend">' + esc(t.name) + "</span>").join("") + (i.tags || []).map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
-      '<div class="foot"><span class="mono">' + (i.wears || 0) + " wear" + (i.wears === 1 ? "" : "s") + " · " + (i.lastWorn ? "last " + rel(i.lastWorn) : "never worn") + "</span>" +
-      (i.example ? "" : '<span><button type="button" data-edit="' + esc(i.id) + '">Edit</button><button type="button" data-del="' + esc(i.id) + '">' + (S.confirmDel === i.id ? "Confirm delete" : "Delete") + "</button></span>") + "</div></div>";
+    const hard = i.decision !== "keep" && i.decision !== "donate" && styleCheck(i, active);
+    const status = i.laundry || "clean";
+    return '<div class="card"><div class="piece">' + swatchHTML(i) + '<div class="txt"><div class="nm">' + esc(i.name) + '</div><div class="meta">' + esc(CATS.find((c) => c[0] === i.category)[1] + " · " + i.color + " · " + (i.seasons && i.seasons.length ? i.seasons.map((x) => SEASON_LABEL[x]).join("/") : "All year")) + "</div></div></div>" +
+      '<div class="loc"><span>Location:</span> ' + esc(i.location || "Not set") + "</div>" +
+      (WASHABLE.has(i.category) && i.decision !== "donate" ? '<div class="seg laundry" role="group" aria-label="Laundry status for ' + esc(i.name) + '">' + LAUNDRY.map(([k, l]) => '<button type="button" data-laundry="' + k + '" data-id="' + esc(i.id) + '" aria-pressed="' + (status === k) + '">' + l + "</button>").join("") + "</div>" : "") +
+      '<div class="tags">' + (i.example ? '<span class="tag ex">example</span>' : "") + (i.decision === "donate" ? '<span class="tag hard">donate</span>' : "") + (hard ? '<span class="tag hard">hard to style</span>' : "") + tr.map((t) => '<span class="tag trend">' + esc(t.name) + "</span>").join("") + (i.tags || []).map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
+      '<div class="foot"><span class="mono">' + (i.wears || 0) + " wear" + (i.wears === 1 ? "" : "s") + " · " + (i.lastWorn ? "last " + rel(i.lastWorn) : "never worn") + "</span><span>" +
+      (i.decision === "donate" ? '<button type="button" data-undonate="' + esc(i.id) + '">Put back</button>' : "") +
+      (i.example ? "" : '<button type="button" data-edit="' + esc(i.id) + '">Edit</button><button type="button" data-del="' + esc(i.id) + '">' + (S.confirmDel === i.id ? "Confirm delete" : "Delete") + "</button>") + "</span></div></div>";
   }).join("");
 }
+
+/* ---------- laundry, donate pile and alerts ---------- */
+const DEFAULT_SETTINGS = { minTops: 4, minBottoms: 2, autoHamper: true, email: "", ejService: "", ejTemplate: "", ejKey: "" };
+S.settings = Object.assign({}, DEFAULT_SETTINGS);
+try { const st = JSON.parse(localStorage.getItem("cc.settings") || "{}"); if (st && typeof st === "object") Object.keys(DEFAULT_SETTINGS).forEach((k) => { if (typeof st[k] === typeof DEFAULT_SETTINGS[k]) S.settings[k] = st[k]; }); } catch (e) {}
+function saveSettings() { try { localStorage.setItem("cc.settings", JSON.stringify(S.settings)); } catch (e) {} }
+function findItem(id) { return shown().find((i) => i.id === id); }
+async function patchItem(item, patch) {
+  if (!item) return;
+  if (item.example) { Object.assign(item, patch); afterChange(); return; }
+  await saveItem(item.id, patch, true);
+}
+function lowStock() {
+  const it = activeItems(); const out = [];
+  const tops = it.filter((i) => i.category === "top"), bottoms = it.filter((i) => i.category === "bottom");
+  const ct = tops.filter(isClean).length, cb = bottoms.filter(isClean).length;
+  if (tops.length && ct < S.settings.minTops) out.push(ct + " clean top" + (ct === 1 ? "" : "s"));
+  if (bottoms.length && cb < S.settings.minBottoms) out.push(cb + " clean bottom" + (cb === 1 ? "" : "s"));
+  return out;
+}
+function washCounts() {
+  const it = activeItems().filter((i) => WASHABLE.has(i.category));
+  return { hamper: it.filter((i) => i.laundry === "hamper").length, dry: it.filter((i) => i.laundry === "dryclean").length };
+}
+function lowMessage(low) {
+  const w = washCounts();
+  return "You're down to " + joinAnd(low) + "." +
+    (w.hamper ? " " + w.hamper + " piece" + (w.hamper === 1 ? " is" : "s are") + " in the hamper." : "") +
+    (w.dry ? " " + w.dry + " piece" + (w.dry === 1 ? " needs" : "s need") + " dry cleaning." : "");
+}
+function renderLowStock() {
+  const low = lowStock(); const w = washCounts();
+  $("lowBanner").hidden = !low.length;
+  $("lowText").textContent = low.length ? "Running low. " + lowMessage(low) : "";
+  $("laundryDone").hidden = !w.hamper; $("dcDone").hidden = !w.dry;
+  if (low.length) maybeEmail(low);
+}
+async function setAllLaundry(from, msg) {
+  const list = activeItems().filter((i) => i.laundry === from && WASHABLE.has(i.category));
+  for (const i of list) { if (i.example) i.laundry = "clean"; else await saveItem(i.id, { laundry: "clean" }, true); }
+  if (list.some((i) => i.example)) afterChange();
+  toast(msg.replace("{n}", list.length));
+}
+$("laundryDone").onclick = () => setAllLaundry("hamper", "Marked {n} pieces clean.");
+$("dcDone").onclick = () => setAllLaundry("dryclean", "Marked {n} pieces back from the dry cleaner.");
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.laundry) patchItem(findItem(t.dataset.id), { laundry: t.dataset.laundry });
+  else if (t.dataset.keep) { patchItem(findItem(t.dataset.keep), { decision: "keep" }); toast("Keeping it. It won't be suggested for donation again."); }
+  else if (t.dataset.donate) { patchItem(findItem(t.dataset.donate), { decision: "donate" }); toast("Moved to the donate pile. Find it under the Donate pile filter."); }
+  else if (t.dataset.undonate) { patchItem(findItem(t.dataset.undonate), { decision: null }); toast("Put back in your closet."); }
+});
+$("locFilter").addEventListener("change", () => { S.loc = $("locFilter").value; renderCloset(); });
+
+// Settings panel
+$("sTops").value = S.settings.minTops; $("sBottoms").value = S.settings.minBottoms; $("sAuto").checked = S.settings.autoHamper;
+$("sTops").addEventListener("change", () => { S.settings.minTops = clamp(parseInt($("sTops").value, 10) || 0, 0, 50); $("sTops").value = S.settings.minTops; saveSettings(); renderCloset(); });
+$("sBottoms").addEventListener("change", () => { S.settings.minBottoms = clamp(parseInt($("sBottoms").value, 10) || 0, 0, 50); $("sBottoms").value = S.settings.minBottoms; saveSettings(); renderCloset(); });
+$("sAuto").addEventListener("change", () => { S.settings.autoHamper = $("sAuto").checked; saveSettings(); });
+[["sEmail", "email"], ["sSvc", "ejService"], ["sTpl", "ejTemplate"], ["sKey", "ejKey"]].forEach(([id, k]) => {
+  const el = $(id); if (!el) return;
+  el.value = S.settings[k];
+  el.addEventListener("change", () => { S.settings[k] = el.value.trim().slice(0, 200); saveSettings(); });
+});
+function emailReady() { const st = S.settings; return !!($("sEmail") && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email) && st.ejService && st.ejTemplate && st.ejKey); }
+async function sendEmail(subject, message) {
+  const st = S.settings;
+  const r = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ service_id: st.ejService, template_id: st.ejTemplate, user_id: st.ejKey, template_params: { to_email: st.email, subject, message } })
+  });
+  if (!r.ok) throw new Error((await r.text().catch(() => "")) || "HTTP " + r.status);
+}
+async function maybeEmail(low) {
+  if (!emailReady() || usingExamples() || S.mode === "loading") return;
+  const today = new Date().toISOString().slice(0, 10);
+  try { if (localStorage.getItem("cc.lastEmail") === today) return; localStorage.setItem("cc.lastEmail", today); } catch (e) { return; }
+  try { await sendEmail("Closet Console: running low on clean clothes", lowMessage(low) + " Time for a load of laundry."); }
+  catch (e) { try { localStorage.removeItem("cc.lastEmail"); } catch (err) {} }
+}
+if ($("sTest")) $("sTest").onclick = async () => {
+  if (!emailReady()) { toast("Fill in your email and all three EmailJS IDs first."); return; }
+  $("sTest").disabled = true;
+  try { await sendEmail("Closet Console test email", "Email alerts are working. You'll get a note like this when you're running low on clean clothes."); toast("Test email sent. Check your inbox."); }
+  catch (e) { toast("EmailJS didn't accept it. Check the three IDs and your template."); }
+  finally { $("sTest").disabled = false; }
+};
 
 /* ---------- add / edit dialog ---------- */
 function buildForm() {
@@ -1146,6 +1372,9 @@ function openForm(item, cat) {
   document.querySelectorAll('input[name="fColor"]').forEach((r) => (r.checked = r.value === col));
   SEASONS.forEach((s) => ($("fS-" + s).checked = item ? (item.seasons || []).includes(s) : s === S.season || (S.seasonCtx && S.seasonCtx.late && s === S.seasonCtx.nextSeason)));
   $("fTags").value = item ? (item.tags || []).join(", ") : "";
+  $("fLoc").value = item ? item.location || "" : "";
+  $("fLaundry").value = item ? item.laundry || "clean" : "clean";
+  $("locList").innerHTML = [...new Set(LOCATIONS.concat(S.items.map((i) => i.location).filter(Boolean)))].map((l) => '<option value="' + esc(l) + '">').join("");
   showPreview(item ? photoUrl(item) : null, false);
   const d = $("itemDialog");
   try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
@@ -1180,6 +1409,9 @@ function clean(d) {
     tags: Array.isArray(d.tags) ? d.tags.map((t) => String(t).slice(0, 30)).slice(0, 12) : [],
     wears: Math.max(0, +d.wears || 0),
     lastWorn: typeof d.lastWorn === "string" ? d.lastWorn : null,
+    location: typeof d.location === "string" ? d.location.trim().slice(0, 40) : "",
+    laundry: ["clean", "hamper", "dryclean"].includes(d.laundry) ? d.laundry : "clean",
+    decision: ["keep", "donate"].includes(d.decision) ? d.decision : null,
     photo: cleanPhoto(d.photo),
     createdAt: typeof d.createdAt === "string" ? d.createdAt : new Date().toISOString()
   };
@@ -1224,7 +1456,7 @@ async function deleteItem(id) {
   S.items = S.items.filter((x) => x.id !== id); localSave(); afterChange();
 }
 async function addExamples() {
-  for (const e of EXAMPLES) await saveItem(null, clean(Object.assign({}, e, { wears: 0, lastWorn: null })));
+  for (const e of EXAMPLES) await saveItem(null, clean(Object.assign({}, e, { wears: 0, lastWorn: null, laundry: "clean" })));
   toast("Examples added to your closet. Edit or delete them anytime.");
 }
 
@@ -1237,7 +1469,9 @@ $("addForm").addEventListener("submit", async (e) => {
     const data = {
       name, category: $("fCat").value, color, warmth: +$("fWarm").value, formality: +$("fForm").value,
       seasons: SEASONS.filter((s) => $("fS-" + s).checked),
-      tags: $("fTags").value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)
+      tags: $("fTags").value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),
+      location: $("fLoc").value.trim().slice(0, 40),
+      laundry: $("fLaundry").value
     };
     const isNew = !S.editing;
     const id = isNew ? (S.mode === "db" ? store.col.doc().id : newLocalId()) : S.editing;
