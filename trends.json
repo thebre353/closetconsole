@@ -1,0 +1,170 @@
+{
+  "updated": "2026-11-29T00:00:00Z",
+  "method": "curated",
+  "window_days": 0,
+  "articles_scanned": 0,
+  "sources": [],
+  "trends": [
+    {
+      "id": "brown",
+      "name": "Camel and deep brown",
+      "blurb": "Camel coats, chocolate leather and warm blacks carry the season's neutrals.",
+      "colors": [
+        "Camel",
+        "Brown"
+      ],
+      "words": [
+        "camel",
+        "chocolate",
+        "espresso"
+      ],
+      "mentions": 0,
+      "change": null,
+      "articles": []
+    },
+    {
+      "id": "citrus",
+      "name": "Citrus and pistachio pops",
+      "blurb": "One bright hit of orange, pistachio, teal or pink against a quiet base.",
+      "colors": [
+        "Orange",
+        "Pistachio",
+        "Teal",
+        "Pink"
+      ],
+      "words": [
+        "citrus",
+        "pistachio"
+      ],
+      "mentions": 0,
+      "change": null,
+      "articles": []
+    },
+    {
+      "id": "lace",
+      "name": "Gothic lace",
+      "blurb": "Black lace layered under tailoring or knits, worn in daylight.",
+      "colors": [],
+      "words": [
+        "lace"
+      ],
+      "mentions": 0,
+      "change": null,
+      "articles": []
+    },
+    {
+      "id": "fur",
+      "name": "Faux fur and shearling",
+      "blurb": "Big, plush collars and coats with a 1920s glamour.",
+      "colors": [],
+      "words": [
+        "fur",
+        "shearling",
+        "faux fur",
+        "teddy"
+      ],
+      "mentions": 0,
+      "change": null,
+      "articles": []
+    },
+    {
+      "id": "western",
+      "name": "Refined western",
+      "blurb": "Suede, fringe and western boots, cleaned up and polished.",
+      "colors": [],
+      "words": [
+        "western",
+        "suede",
+        "fringe",
+        "cowboy"
+      ],
+      "mentions": 0,
+      "change": null,
+      "articles": []
+    },
+    {
+      "id": "pattern",
+      "name": "Checks, argyle and bold stripes",
+      "blurb": "Plaids and argyle on knits and skirts; thick stripes on tops.",
+      "colors": [],
+      "words": [
+        "plaid",
+        "check",
+        "argyle",
+        "stripe",
+        "striped",
+        "tartan",
+        "houndstooth"
+      ],
+      "mentions": 0,
+      "change": null,
+      "articles": []
+    },
+    {
+      "id": "tailoring",
+      "name": "Slouchy tailoring",
+      "blurb": "Relaxed trousers and double-breasted jackets, a size roomier.",
+      "colors": [],
+      "words": [
+        "tailored",
+        "blazer",
+        "double-breasted",
+        "slouchy",
+        "trousers",
+        "oversized"
+      ],
+      "mentions": 0,
+      "change": null,
+      "articles": []
+    },
+    {
+      "id": "knits",
+      "name": "Cozy knits",
+      "blurb": "Knit dresses, chunky cardigans and cashmere as the main event.",
+      "colors": [],
+      "words": [
+        "knit",
+        "cashmere",
+        "cable",
+        "cardigan",
+        "sweater",
+        "mohair"
+      ],
+      "mentions": 0,
+      "change": null,
+      "articles": []
+    },
+    {
+      "id": "acc",
+      "name": "Statement cold-weather accessories",
+      "blurb": "Leather gloves, hats, brooches and big boots finish the look.",
+      "colors": [],
+      "words": [
+        "gloves",
+        "hat",
+        "beanie",
+        "brooch",
+        "knee boots",
+        "tall boots",
+        "scarf"
+      ],
+      "mentions": 0,
+      "change": null,
+      "articles": []
+    },
+    {
+      "id": "funnel",
+      "name": "Funnel necks and studs",
+      "blurb": "Funnel-neck jackets and studded leather add edge.",
+      "colors": [],
+      "words": [
+        "funnel",
+        "stud",
+        "studded"
+      ],
+      "mentions": 0,
+      "change": null,
+      "articles": []
+    }
+  ]
+}
