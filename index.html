@@ -247,6 +247,9 @@ form.add { display: grid; gap: 14px; padding: 20px; }
 .drow .nm { font-weight: 700; }
 .drow .meta { font-size: 13px; color: var(--muted); }
 @media (max-width: 520px) { .drow { grid-template-columns: 52px minmax(0, 1fr); } .drow .row { grid-column: 1 / -1; } }
+.tag.rent { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.card .due { font-size: 13px; }
+.card .due.over { color: var(--bad); font-weight: 700; }
 .empty-note { color: var(--muted); padding: 20px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); }
 @media (prefers-reduced-motion: reduce) { .reel.spin .piece, .swipe-flash { animation: none; } .bar .track i { transition: none; } }
 </style>
@@ -279,6 +282,13 @@ form.add { display: grid; gap: 14px; padding: 20px; }
     <div class="row">
       <button class="btn primary" type="button" id="laundryDone" hidden>Laundry's done</button>
       <button class="btn" type="button" id="dcDone" hidden>Picked up dry cleaning</button>
+    </div>
+  </div>
+
+  <div class="banner warn" id="returnBanner" role="status" hidden>
+    <p id="returnText"></p>
+    <div class="row">
+      <button class="btn primary" type="button" id="returnAll">Mark these returned</button>
     </div>
   </div>
 
@@ -398,7 +408,7 @@ form.add { display: grid; gap: 14px; padding: 20px; }
           <label class="checkrow"><input type="checkbox" id="sAuto"> Put tops, bottoms and dresses in the hamper when I wear them</label>
       <div class="email-set">
         <span class="label">Email alerts</span>
-        <p class="hint">The app can email you when it sees you're running low, at most once a day. It can only check while the app is open, because this site has no server. Emails go through <a href="https://www.emailjs.com/" target="_blank" rel="noopener">EmailJS</a>, which is free for up to 200 emails a month. Create an account, add an email service, and make a template whose To field is {{to_email}}, subject is {{subject}} and message is {{message}}. Then paste the three IDs here.</p>
+        <p class="hint">The app can email you when it sees you're running low on clean clothes or a rental is due back within 2 days, at most once a day. It can only check while the app is open, because this site has no server. Emails go through <a href="https://www.emailjs.com/" target="_blank" rel="noopener">EmailJS</a>, which is free for up to 200 emails a month. Create an account, add an email service, and make a template whose To field is {{to_email}}, subject is {{subject}} and message is {{message}}. Then paste the three IDs here.</p>
         <div class="sgrid">
           <label for="sEmail">Your email</label><input type="email" id="sEmail" autocomplete="email">
           <label for="sSvc">EmailJS service ID</label><input type="text" id="sSvc" autocomplete="off">
@@ -489,6 +499,20 @@ form.add { display: grid; gap: 14px; padding: 20px; }
       </div>
     </div>
     <div class="field">
+      <label class="checkrow"><input type="checkbox" id="fRented"> This piece is rented</label>
+    </div>
+    <div class="fields" id="rentFields" hidden>
+      <div class="field">
+        <label class="label" for="fRentFrom">Rented from</label>
+        <input type="text" id="fRentFrom" maxlength="30" list="rentList" value="Nuuly">
+        <datalist id="rentList"><option value="Nuuly"><option value="Rent the Runway"><option value="Armoire"></datalist>
+      </div>
+      <div class="field">
+        <label class="label" for="fReturnBy">Return by</label>
+        <input type="date" id="fReturnBy">
+      </div>
+    </div>
+    <div class="field">
       <span class="label">Color</span>
       <div class="colors" id="fColors" role="radiogroup" aria-label="Color"></div>
     </div>
@@ -566,10 +590,12 @@ const EXAMPLES = [
   ["White sneakers", "shoes", "White", 1, 1, ["spring", "summer", "fall"], ["leather"], "Shoe rack", "clean"],
   ["Black loafers", "shoes", "Black", 2, 2, ["fall", "winter", "spring"], ["leather"], "Shoe rack", "clean"],
   ["Pistachio beanie", "accessory", "Pistachio", 3, 1, ["winter"], ["beanie", "knit"], "Top shelf", "clean"],
+  ["Burgundy velvet blazer", "layer", "Burgundy", 2, 3, ["fall", "winter"], ["velvet", "blazer"], "Right rail", "clean", { rentFrom: "Nuuly", returnBy: ymdIn(5), wears: 1, lastWorn: isoDaysAgo(6) }],
+  ["Cherry red slip dress", "dress", "Red", 1, 3, ["fall", "winter"], ["satin", "slip dress"], "Right rail", "clean", { rentFrom: "Nuuly", returnBy: ymdIn(5), wears: 0, lastWorn: null }],
   ["Gold hoops", "earrings", "Gold", 1, 2, [], ["hoops"], "Jewelry box", "clean"],
   ["Pearl studs", "earrings", "White", 1, 3, [], ["pearl", "studs"], "Jewelry box", "clean"],
   ["Silver drop earrings", "earrings", "Silver", 1, 3, [], ["drop"], "Jewelry box", "clean"]
-].map((r, i) => Object.assign({ id: "ex" + i, name: r[0], category: r[1], color: r[2], warmth: r[3], formality: r[4], seasons: r[5], tags: r[6], location: r[7], laundry: r[8], decision: null, wears: (i * 7) % 5, lastWorn: i % 3 ? isoDaysAgo((i * 5) % 23 + 1) : null, photo: null, example: true }, r[9] || {}));
+].map((r, i) => Object.assign({ id: "ex" + i, name: r[0], category: r[1], color: r[2], warmth: r[3], formality: r[4], seasons: r[5], tags: r[6], location: r[7], laundry: r[8], decision: null, rentFrom: "", returnBy: "", returned: false, wears: (i * 7) % 5, lastWorn: i % 3 ? isoDaysAgo((i * 5) % 23 + 1) : null, photo: null, example: true }, r[9] || {}));
 
 function isoDaysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString(); }
 
@@ -839,7 +865,7 @@ function scoreOutfit(o) {
   const trendSet = new Set(); pieces.forEach((p) => trendsFor(p).forEach((t) => trendSet.add(t.name)));
   const trend = Math.min(1, trendSet.size / 2);
   if (trendSet.size) notes.push("On trend: " + [...trendSet].slice(0, 2).join(", ").toLowerCase() + ".");
-  const fr = pieces.map((p) => { const dd = daysSince(p.lastWorn); return dd === null ? 1 : Math.min(1, dd / 14); });
+  const fr = pieces.map((p) => { if (isRental(p)) return 1; const dd = daysSince(p.lastWorn); return dd === null ? 1 : Math.min(1, dd / 14); });
   const fresh = fr.reduce((a, b) => a + b, 0) / fr.length;
   pieces.filter((p) => { const dd = daysSince(p.lastWorn); return dd !== null && dd < 3; })
     .forEach((p) => notes.push("You wore the " + p.name.toLowerCase() + " " + (daysSince(p.lastWorn) === 0 ? "today" : "recently") + "."));
@@ -861,7 +887,7 @@ const DRESS_SLOTS = [["earrings", "Earrings"], ["accessory", "Extra"], ["layer",
 const OPTIONAL = new Set(["layer", "bottom", "accessory", "earrings"]);
 const ZORDER = { bottom: 1, shoes: 2, top: 3, layer: 4, accessory: 5, earrings: 6 };
 function pool(slot) {
-  const it = shown().filter((i) => i.decision !== "donate");
+  const it = shown().filter((i) => i.decision !== "donate" && !i.returned);
   if (slot === "top") return it.filter((i) => i.category === "top" || i.category === "dress");
   return it.filter((i) => i.category === slot);
 }
@@ -872,7 +898,7 @@ function current() {
   return o;
 }
 function metaFor(item) {
-  return [isClean(item) ? null : LAUNDRY_LABEL[item.laundry], item.location || null, item.color, trendsFor(item).length ? "on trend" : null, item.lastWorn ? "worn " + rel(item.lastWorn) : "not worn yet"].filter(Boolean).join(" · ");
+  return [isClean(item) ? null : LAUNDRY_LABEL[item.laundry], isRental(item) ? "rented" + (item.returnBy ? ", due " + fmtDay(item.returnBy) : "") : null, item.location || null, item.color, trendsFor(item).length ? "on trend" : null, item.lastWorn ? "worn " + rel(item.lastWorn) : "not worn yet"].filter(Boolean).join(" · ");
 }
 function rel(iso) { const dd = daysSince(iso); return dd === 0 ? "today" : dd === 1 ? "yesterday" : dd + "d ago"; }
 function renderReels(spinning) {
@@ -954,6 +980,8 @@ function explainOutfit(o) {
     if (!best || score > best.score) best = { p, t, score };
   }));
   if (best) out.push(cap(the(best.p)) + " ties into " + best.t.name.toLowerCase() + (best.t.mentions ? ", which came up in " + best.t.mentions + " recent article" + (best.t.mentions === 1 ? "" : "s") : ", one of this season's trends") + ".");
+  const rent = pieces.concat(o.earrings ? [o.earrings] : []).find(isRental);
+  if (rent) out.push("You have " + the(rent) + " from " + rent.rentFrom + (rent.returnBy ? " until " + fmtDay(rent.returnBy) : "") + ", so wear it while you can.");
   if (o.earrings) out.push("Finish with " + the(o.earrings) + ".");
   // Wear history
   const recent = pieces.filter((p) => { const d = daysSince(p.lastWorn); return d !== null && d < 3; });
@@ -1126,7 +1154,7 @@ $("meRemove").onclick = async () => { await idb.del("me"); setMe(null); toast("Y
 
 /* ---------- spin / decide ---------- */
 function randomPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-function isClean(i) { return !WASHABLE.has(i.category) || (i.laundry || "clean") === "clean"; }
+function isClean(i) { return isRental(i) || !WASHABLE.has(i.category) || (i.laundry || "clean") === "clean"; }
 function candidates(slot) { const all = pool(slot).filter(isClean); const p = all.filter(seasonOK); return p.length ? p : all; }
 function buildOutfit(fixed) {
   const o = Object.assign({}, fixed);
@@ -1163,7 +1191,7 @@ function decide() {
   for (let i = 0; i < 1500; i++) {
     const o = buildOutfit(fixed); const k = key(o);
     if (S.rejected.includes(k)) continue;
-    const s = scoreOutfit(o).total + Math.random() * 3;
+    const s = scoreOutfit(o).total + Math.random() * 3 + outfitPieces(o).filter(isRental).length * 4;
     if (s > bestScore) { best = o; bestScore = s; }
   }
   if (!best) { toast("Add a few more pieces to get options."); return; }
@@ -1182,7 +1210,7 @@ async function wear() {
   const now = new Date().toISOString(); let hampered = 0;
   for (const p of pieces) {
     const patch = { wears: (p.wears || 0) + 1, lastWorn: now };
-    if (S.settings.autoHamper && AUTO_HAMPER.has(p.category)) { patch.laundry = "hamper"; hampered++; }
+    if (S.settings.autoHamper && AUTO_HAMPER.has(p.category) && !isRental(p)) { patch.laundry = "hamper"; hampered++; }
     await saveItem(p.id, patch, true);
   }
   toast("Logged. " + (hampered ? hampered + " piece" + (hampered === 1 ? " went" : "s went") + " to the hamper." : "Have a good day."));
@@ -1190,7 +1218,7 @@ async function wear() {
 }
 
 /* ---------- closet ---------- */
-function activeItems() { return shown().filter((i) => i.decision !== "donate"); }
+function activeItems() { return shown().filter((i) => i.decision !== "donate" && !i.returned); }
 function seasonsOverlap(a, b) { const x = a.seasons || [], y = b.seasons || []; return !x.length || !y.length || x.some((v) => y.includes(v)); }
 function colorsGo(a, b) {
   if (NEUTRALS.has(a.color) || NEUTRALS.has(b.color)) return true;
@@ -1206,8 +1234,8 @@ const PARTNER_RULES = {
   shoes: { cats: ["top", "bottom", "dress"], one: "piece", many: "pieces", min: 3 }
 };
 function styleCheck(item, active) {
-  const r = PARTNER_RULES[item.category]; if (!r) return null;
-  const n = active.filter((o) => r.cats.includes(o.category) && goesWith(item, o)).length;
+  const r = PARTNER_RULES[item.category]; if (!r || item.rentFrom) return null;
+  const n = active.filter((o) => !o.rentFrom && r.cats.includes(o.category) && goesWith(item, o)).length;
   if (n >= r.min) return null;
   return (n === 0 ? "Doesn't go with any " + r.many + " you own." : "Only goes with " + n + " " + (n === 1 ? r.one : r.many) + " you own.") + (item.wears ? "" : " Never worn.");
 }
@@ -1218,11 +1246,12 @@ function renderStats() {
     stat(it.length, "pieces" + (usingExamples() ? " (examples)" : "")) +
     stat(it.filter((i) => isClean(i) && seasonOK(i)).length, "clean and in season") +
     stat(it.filter((i) => !isClean(i)).length, "in the wash") +
+    stat(it.filter(isRental).length, "rented right now") +
     stat(it.filter((i) => !i.wears).length, "never worn") +
     stat(it.filter((i) => i.decision !== "keep" && styleCheck(i, it)).length, "hard to style");
 }
 function renderFilters() {
-  const opts = [["all", "All"], ["season", "In season"], ["wash", "In the wash"]].concat(CATS, [["donate", "Donate pile"]]);
+  const opts = [["all", "All"], ["season", "In season"], ["wash", "In the wash"], ["rented", "Rentals"]].concat(CATS, [["donate", "Donate pile"]]);
   $("catFilters").innerHTML = opts.map(([k, l]) => '<button type="button" data-filter="' + k + '" aria-pressed="' + (S.filter === k) + '">' + l + "</button>").join("");
   const locs = [...new Set(shown().map((i) => i.location).filter(Boolean))].sort();
   if (S.loc && !locs.includes(S.loc)) S.loc = "";
@@ -1237,27 +1266,74 @@ function renderDonate() {
     '<div class="row"><button class="btn small" type="button" data-keep="' + esc(i.id) + '">Keep</button><button class="btn small" type="button" data-donate="' + esc(i.id) + '">Donate</button></div></div>').join("");
 }
 function renderCloset() {
-  renderStats(); renderFilters(); renderDonate(); renderLowStock();
+  renderStats(); renderFilters(); renderDonate(); renderLowStock(); renderReturns();
   const all = shown(); const active = activeItems();
   let it = S.filter === "donate" ? all.filter((i) => i.decision === "donate") : active;
   if (S.filter === "season") it = it.filter(seasonOK);
   else if (S.filter === "wash") it = it.filter((i) => !isClean(i));
+  else if (S.filter === "rented") it = all.filter((i) => i.rentFrom).sort((a, b) => (a.returned - b.returned) || String(a.returnBy).localeCompare(String(b.returnBy)));
   else if (S.filter !== "all" && S.filter !== "donate") it = it.filter((i) => i.category === S.filter);
   if (S.loc) it = it.filter((i) => i.location === S.loc);
   const g = $("closetGrid");
-  if (!it.length) { g.innerHTML = '<div class="empty-note">' + (S.filter === "donate" ? "The donate pile is empty." : S.filter === "wash" ? "Everything is clean." : "Nothing here yet.") + "</div>"; return; }
+  if (!it.length) { g.innerHTML = '<div class="empty-note">' + (S.filter === "donate" ? "The donate pile is empty." : S.filter === "rented" ? "No rentals right now." : S.filter === "wash" ? "Everything is clean." : "Nothing here yet.") + "</div>"; return; }
   g.innerHTML = it.map((i) => {
     const tr = trendsFor(i);
     const hard = i.decision !== "keep" && i.decision !== "donate" && styleCheck(i, active);
     const status = i.laundry || "clean";
     return '<div class="card"><div class="piece">' + swatchHTML(i) + '<div class="txt"><div class="nm">' + esc(i.name) + '</div><div class="meta">' + esc(CATS.find((c) => c[0] === i.category)[1] + " · " + i.color + " · " + (i.seasons && i.seasons.length ? i.seasons.map((x) => SEASON_LABEL[x]).join("/") : "All year")) + "</div></div></div>" +
-      '<div class="loc"><span>Location:</span> ' + esc(i.location || "Not set") + "</div>" +
-      (WASHABLE.has(i.category) && i.decision !== "donate" ? '<div class="seg laundry" role="group" aria-label="Laundry status for ' + esc(i.name) + '">' + LAUNDRY.map(([k, l]) => '<button type="button" data-laundry="' + k + '" data-id="' + esc(i.id) + '" aria-pressed="' + (status === k) + '">' + l + "</button>").join("") + "</div>" : "") +
-      '<div class="tags">' + (i.example ? '<span class="tag ex">example</span>' : "") + (i.decision === "donate" ? '<span class="tag hard">donate</span>' : "") + (hard ? '<span class="tag hard">hard to style</span>' : "") + tr.map((t) => '<span class="tag trend">' + esc(t.name) + "</span>").join("") + (i.tags || []).map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
+      '<div class="loc"><span>Location:</span> ' + esc(i.location || "Not set") + "</div>" + rentalLine(i) +
+      (WASHABLE.has(i.category) && i.decision !== "donate" && !i.rentFrom ? '<div class="seg laundry" role="group" aria-label="Laundry status for ' + esc(i.name) + '">' + LAUNDRY.map(([k, l]) => '<button type="button" data-laundry="' + k + '" data-id="' + esc(i.id) + '" aria-pressed="' + (status === k) + '">' + l + "</button>").join("") + "</div>" : "") +
+      '<div class="tags">' + (i.example ? '<span class="tag ex">example</span>' : "") + (i.decision === "donate" ? '<span class="tag hard">donate</span>' : "") + (i.rentFrom ? '<span class="tag rent">' + (i.returned ? "returned" : "rented") + "</span>" : "") + (hard ? '<span class="tag hard">hard to style</span>' : "") + tr.map((t) => '<span class="tag trend">' + esc(t.name) + "</span>").join("") + (i.tags || []).map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
       '<div class="foot"><span class="mono">' + (i.wears || 0) + " wear" + (i.wears === 1 ? "" : "s") + " · " + (i.lastWorn ? "last " + rel(i.lastWorn) : "never worn") + "</span><span>" +
+      (i.rentFrom ? (i.returned ? '<button type="button" data-unreturn="' + esc(i.id) + '">Still have it</button>' : '<button type="button" data-return="' + esc(i.id) + '">Mark returned</button>') : "") +
       (i.decision === "donate" ? '<button type="button" data-undonate="' + esc(i.id) + '">Put back</button>' : "") +
       (i.example ? "" : '<button type="button" data-edit="' + esc(i.id) + '">Edit</button><button type="button" data-del="' + esc(i.id) + '">' + (S.confirmDel === i.id ? "Confirm delete" : "Delete") + "</button>") + "</span></div></div>";
   }).join("");
+}
+
+/* ---------- rentals ---------- */
+function ymdIn(n) { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function parseYmd(ymd) { const [y, m, d] = ymd.split("-").map(Number); return new Date(y, m - 1, d); }
+function daysUntil(ymd) { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((parseYmd(ymd) - t) / 86400000); }
+function fmtDay(ymd) { return parseYmd(ymd).toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
+function dueRel(ymd) {
+  const d = daysUntil(ymd);
+  return d < 0 ? "overdue by " + -d + " day" + (d === -1 ? "" : "s") : d === 0 ? "due today" : d === 1 ? "due tomorrow" : "in " + d + " days";
+}
+function isRental(i) { return !!(i && i.rentFrom && !i.returned); }
+function rentalLine(i) {
+  if (!i.rentFrom) return "";
+  if (i.returned) return '<div class="due">Returned to ' + esc(i.rentFrom) + ".</div>";
+  if (!i.returnBy) return '<div class="due">Rented from ' + esc(i.rentFrom) + ". The rental service handles cleaning.</div>";
+  return '<div class="due' + (daysUntil(i.returnBy) < 0 ? " over" : "") + '">Return to ' + esc(i.rentFrom) + " by " + fmtDay(i.returnBy) + " (" + dueRel(i.returnBy) + "). The rental service handles cleaning.</div>";
+}
+function returnsDue(withinDays) {
+  return activeItems().filter((i) => isRental(i) && i.returnBy && daysUntil(i.returnBy) <= withinDays).sort((a, b) => a.returnBy.localeCompare(b.returnBy));
+}
+function returnsText(list) {
+  const groups = {};
+  list.forEach((i) => { const k = i.rentFrom + "|" + i.returnBy; (groups[k] = groups[k] || []).push(i); });
+  return Object.values(groups).map((g) => joinAnd(g.map((i) => the(i))) + " " + (g.length === 1 ? "goes" : "go") + " back to " + g[0].rentFrom + " by " + fmtDay(g[0].returnBy) + " (" + dueRel(g[0].returnBy) + ")").map(cap).join(". ") + ".";
+}
+function renderReturns() {
+  const due = returnsDue(7);
+  $("returnBanner").hidden = !due.length;
+  $("returnText").textContent = due.length ? "Rental returns. " + returnsText(due) : "";
+  $("returnAll").textContent = due.length === 1 ? "Mark it returned" : "Mark these returned";
+  checkEmail();
+}
+$("returnAll").onclick = async () => {
+  const due = returnsDue(7);
+  for (const i of due) { if (i.example) i.returned = true; else await saveItem(i.id, { returned: true }, true); }
+  if (due.some((i) => i.example)) afterChange();
+  toast("Marked " + due.length + " rental" + (due.length === 1 ? "" : "s") + " returned.");
+};
+$("fRented").addEventListener("change", () => { $("rentFields").hidden = !$("fRented").checked; });
+function checkEmail() {
+  const low = lowStock(); const due = returnsDue(2); const lines = [];
+  if (low.length) lines.push("Running low: " + lowMessage(low) + " Time for a load of laundry.");
+  if (due.length) lines.push("Rental returns: " + returnsText(due));
+  if (lines.length) maybeEmail(due.length && !low.length ? "Closet Console: a rental is due back soon" : low.length && !due.length ? "Closet Console: running low on clean clothes" : "Closet Console: laundry and rental reminders", lines.join("\n\n"));
 }
 
 /* ---------- laundry, donate pile and alerts ---------- */
@@ -1294,7 +1370,6 @@ function renderLowStock() {
   $("lowBanner").hidden = !low.length;
   $("lowText").textContent = low.length ? "Running low. " + lowMessage(low) : "";
   $("laundryDone").hidden = !w.hamper; $("dcDone").hidden = !w.dry;
-  if (low.length) maybeEmail(low);
 }
 async function setAllLaundry(from, msg) {
   const list = activeItems().filter((i) => i.laundry === from && WASHABLE.has(i.category));
@@ -1310,6 +1385,8 @@ document.addEventListener("click", (e) => {
   else if (t.dataset.keep) { patchItem(findItem(t.dataset.keep), { decision: "keep" }); toast("Keeping it. It won't be suggested for donation again."); }
   else if (t.dataset.donate) { patchItem(findItem(t.dataset.donate), { decision: "donate" }); toast("Moved to the donate pile. Find it under the Donate pile filter."); }
   else if (t.dataset.undonate) { patchItem(findItem(t.dataset.undonate), { decision: null }); toast("Put back in your closet."); }
+  else if (t.dataset.return) { const it = findItem(t.dataset.return); patchItem(it, { returned: true }); toast("Marked returned." + (it && it.wears >= 2 ? " You wore it " + it.wears + " times, so it might be worth buying." : "")); }
+  else if (t.dataset.unreturn) { patchItem(findItem(t.dataset.unreturn), { returned: false }); toast("Moved back into your closet."); }
 });
 $("locFilter").addEventListener("change", () => { S.loc = $("locFilter").value; renderCloset(); });
 
@@ -1332,11 +1409,11 @@ async function sendEmail(subject, message) {
   });
   if (!r.ok) throw new Error((await r.text().catch(() => "")) || "HTTP " + r.status);
 }
-async function maybeEmail(low) {
+async function maybeEmail(subject, message) {
   if (!emailReady() || usingExamples() || S.mode === "loading") return;
   const today = new Date().toISOString().slice(0, 10);
   try { if (localStorage.getItem("cc.lastEmail") === today) return; localStorage.setItem("cc.lastEmail", today); } catch (e) { return; }
-  try { await sendEmail("Closet Console: running low on clean clothes", lowMessage(low) + " Time for a load of laundry."); }
+  try { await sendEmail(subject, message); }
   catch (e) { try { localStorage.removeItem("cc.lastEmail"); } catch (err) {} }
 }
 if ($("sTest")) $("sTest").onclick = async () => {
@@ -1374,6 +1451,10 @@ function openForm(item, cat) {
   $("fTags").value = item ? (item.tags || []).join(", ") : "";
   $("fLoc").value = item ? item.location || "" : "";
   $("fLaundry").value = item ? item.laundry || "clean" : "clean";
+  $("fRented").checked = !!(item && item.rentFrom);
+  $("fRentFrom").value = item && item.rentFrom ? item.rentFrom : "Nuuly";
+  $("fReturnBy").value = item && item.returnBy ? item.returnBy : ymdIn(30);
+  $("rentFields").hidden = !$("fRented").checked;
   $("locList").innerHTML = [...new Set(LOCATIONS.concat(S.items.map((i) => i.location).filter(Boolean)))].map((l) => '<option value="' + esc(l) + '">').join("");
   showPreview(item ? photoUrl(item) : null, false);
   const d = $("itemDialog");
@@ -1412,6 +1493,9 @@ function clean(d) {
     location: typeof d.location === "string" ? d.location.trim().slice(0, 40) : "",
     laundry: ["clean", "hamper", "dryclean"].includes(d.laundry) ? d.laundry : "clean",
     decision: ["keep", "donate"].includes(d.decision) ? d.decision : null,
+    rentFrom: typeof d.rentFrom === "string" ? d.rentFrom.trim().slice(0, 30) : "",
+    returnBy: typeof d.returnBy === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.returnBy) ? d.returnBy : "",
+    returned: d.returned === true,
     photo: cleanPhoto(d.photo),
     createdAt: typeof d.createdAt === "string" ? d.createdAt : new Date().toISOString()
   };
@@ -1471,7 +1555,9 @@ $("addForm").addEventListener("submit", async (e) => {
       seasons: SEASONS.filter((s) => $("fS-" + s).checked),
       tags: $("fTags").value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),
       location: $("fLoc").value.trim().slice(0, 40),
-      laundry: $("fLaundry").value
+      laundry: $("fLaundry").value,
+      rentFrom: $("fRented").checked ? ($("fRentFrom").value.trim() || "Nuuly").slice(0, 30) : "",
+      returnBy: $("fRented").checked && /^\d{4}-\d{2}-\d{2}$/.test($("fReturnBy").value) ? $("fReturnBy").value : ""
     };
     const isNew = !S.editing;
     const id = isNew ? (S.mode === "db" ? store.col.doc().id : newLocalId()) : S.editing;
