@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T22:04:53.336Z",
+  "updated": "2026-11-30T10:34:02.340Z",
   "method": "news",
   "window_days": 45,
   "articles_scanned": 163,
@@ -41,7 +41,7 @@
     {
       "id": "knits",
       "name": "Cozy knits",
-      "blurb": "Mentioned in 8 recent articles from WWD, Who What Wear, Vogue and 2 more.",
+      "blurb": "Mentioned in 9 recent articles from Glamour, WWD, Who What Wear and 3 more.",
       "colors": [],
       "words": [
         "knit",
@@ -52,9 +52,15 @@
         "mohair",
         "cable knit"
       ],
-      "mentions": 8,
-      "change": null,
+      "mentions": 9,
+      "change": "same",
       "articles": [
+        {
+          "title": "Quince Cyber Monday Sale 2026 Is Here–Shop My Favorite Finds",
+          "url": "https://www.glamour.com/story/quince-cyber-monday-sale-11-30-2026",
+          "source": "Glamour",
+          "date": "2026-11-30"
+        },
         {
           "title": "Venus Williams Sports Regal White Poncho While Hosting the 2026 Fashion Trust Arabia Awards",
           "url": "https://wwd.com/pop-culture/celebrity-news/venus-williams-white-poncho-fashion-trust-arabia-awards-1239468699/",
@@ -66,27 +72,56 @@
           "url": "https://www.whowhatwear.com/nordstrom-levis-aritzia-cyber-week-sale-2026",
           "source": "Who What Wear",
           "date": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "sequins",
+      "name": "Sequins and sparkle",
+      "blurb": "Mentioned in 5 recent articles from Who What Wear, Elle, Glamour and 2 more.",
+      "colors": [],
+      "words": [
+        "sequin",
+        "sequins",
+        "sequined",
+        "sparkle",
+        "embellished"
+      ],
+      "mentions": 5,
+      "change": "same",
+      "articles": [
+        {
+          "title": "LBDs! Velvet! Sequins! 27 Holiday-Season Dresses That'll Sell Out By Mid-December",
+          "url": "https://www.whowhatwear.com/fashion/dresses/holiday-dresses-2026",
+          "source": "Who What Wear",
+          "date": "2026-11-30"
         },
         {
-          "title": "I Shop Full-Time—These Are the Nordstrom, Shopbop, and Revolve Cyber WeekFinds I’m Paying Attention To",
-          "url": "https://www.whowhatwear.com/fashion/shopping/nordstrom-shopbop-revolve-cyber-week-picks-2026",
-          "source": "Who What Wear",
-          "date": "2026-11-28"
+          "title": "Glitter Makeup Is Taking Over Party Season—These Picks Make It Wearable",
+          "url": "https://www.elle.com/beauty/makeup-skin-care/a74511177/best-glitter-makeup-ideas/",
+          "source": "Elle",
+          "date": "2026-11-27"
+        },
+        {
+          "title": "What to Wear to a Winter Wedding: 36 Chic and Festive Wedding Guest Dresses You Can Shop Now",
+          "url": "https://www.glamour.com/gallery/what-to-wear-to-a-winter-wedding-guest-dresses",
+          "source": "Glamour",
+          "date": "2026-11-27"
         }
       ]
     },
     {
       "id": "denim",
       "name": "Denim",
-      "blurb": "Mentioned in 10 recent articles from Who What Wear, Elle and Refinery29.",
+      "blurb": "Mentioned in 9 recent articles from Who What Wear, Refinery29 and Elle.",
       "colors": [],
       "words": [
         "denim",
         "jeans",
         "double denim"
       ],
-      "mentions": 10,
-      "change": null,
+      "mentions": 9,
+      "change": "same",
       "articles": [
         {
           "title": "It Girls Will Shop These 3 Chic Denim, Shoe, and Coat Trends From the Black Friday Sales",
@@ -101,45 +136,45 @@
           "date": "2026-11-28"
         },
         {
-          "title": "Knee-High Boots and Jeans Are a Classic Combo—Here’s How to Style Them",
-          "url": "https://www.elle.com/fashion/shopping/a74483184/how-to-style-knee-high-boots-with-jeans-outfits/",
-          "source": "Elle",
-          "date": "2026-11-26"
+          "title": "Yes, Party Jeans Are A Thing — And These $54 Ones Are Cool-Girl Approved",
+          "url": "https://www.refinery29.com/en-us/yes-these-jeans-are-perfect-for-every-holiday-party?utm_source=feed&utm_medium=rss",
+          "source": "Refinery29",
+          "date": "2026-11-17"
         }
       ]
     },
     {
-      "id": "sequins",
-      "name": "Sequins and sparkle",
-      "blurb": "Mentioned in 4 recent articles from Elle, Glamour, Harper's Bazaar and 1 more.",
+      "id": "fur",
+      "name": "Faux fur and shearling",
+      "blurb": "Mentioned in 3 recent articles from Elle, WWD and Vogue.",
       "colors": [],
       "words": [
-        "sequin",
-        "sequins",
-        "sequined",
-        "sparkle",
-        "embellished"
+        "faux fur",
+        "shearling",
+        "fur coat",
+        "teddy coat",
+        "fur collar"
       ],
-      "mentions": 4,
-      "change": null,
+      "mentions": 3,
+      "change": "new",
       "articles": [
         {
-          "title": "Glitter Makeup Is Taking Over Party Season—These Picks Make It Wearable",
-          "url": "https://www.elle.com/beauty/makeup-skin-care/a74511177/best-glitter-makeup-ideas/",
+          "title": "6 Winter Transitional Outfits to Wear When the Weather Won’t Make Up Its Mind",
+          "url": "https://www.elle.com/fashion/shopping/a74503598/how-to-style-winter-transitional-outfits/",
           "source": "Elle",
-          "date": "2026-11-27"
+          "date": "2026-11-29"
         },
         {
-          "title": "What to Wear to a Winter Wedding: 36 Chic and Festive Wedding Guest Dresses You Can Shop Now",
-          "url": "https://www.glamour.com/gallery/what-to-wear-to-a-winter-wedding-guest-dresses",
-          "source": "Glamour",
-          "date": "2026-11-27"
+          "title": "JoJo Wears Maximalist Winter Ensemble Complete with Farrago Thalia Boots to Macy’s Day Parade",
+          "url": "https://wwd.com/footwear-news/shoe-trends/jojo-winter-ensemble-farrago-thalia-boots-macys-day-parade-1239468756/",
+          "source": "WWD",
+          "date": "2026-11-29"
         },
         {
-          "title": "Amanda Seyfried Makes the Case for Fall Florals in a Sheer Carolina Herrera Dress",
-          "url": "https://www.harpersbazaar.com/celebrity/latest/a74533467/amanda-seyfried-carolina-herrera-floral-cutout-dress-photos/",
-          "source": "Harper's Bazaar",
-          "date": "2026-11-25"
+          "title": "Even Meghan Markle Can’t Resist Winter’s Hottest Coat Trend",
+          "url": "https://www.vogue.com/article/even-meghan-markle-winters-hottest-coat-trend-2026-11-28",
+          "source": "Vogue",
+          "date": "2026-11-28"
         }
       ]
     },
@@ -157,10 +192,10 @@
         "double-breasted"
       ],
       "mentions": 3,
-      "change": null,
+      "change": "same",
       "articles": [
         {
-          "title": "Petite Fashion People Are Using This Top Trend To Elevate Blazers and Trousers",
+          "title": "Petite Fashion People Are Using This Top Trend to Elevate Blazers and Trousers",
           "url": "https://www.whowhatwear.com/fashion/celebrity-style/petite-winter-outfit-formula-nicola-coughlan-2026",
           "source": "Who What Wear",
           "date": "2026-11-29"
@@ -180,39 +215,34 @@
       ]
     },
     {
-      "id": "boots",
-      "name": "Tall and western boots",
-      "blurb": "Mentioned in 3 recent articles from Who What Wear, Elle and Refinery29.",
+      "id": "layering",
+      "name": "Layering",
+      "blurb": "Mentioned in 3 recent articles from Elle and WWD.",
       "colors": [],
       "words": [
-        "knee boots",
-        "knee-high boots",
-        "tall boots",
-        "riding boots",
-        "slouchy boots",
-        "western boots",
-        "cowboy boots"
+        "layering",
+        "layered"
       ],
       "mentions": 3,
-      "change": null,
+      "change": "new",
       "articles": [
         {
-          "title": "Not Just Knee-High Boots—These Are the Winter 2026 Boot Trends to Know",
-          "url": "https://www.whowhatwear.com/fashion/shoes/winter-boot-trends-2026",
-          "source": "Who What Wear",
+          "title": "These Cold-Weather Layering Tricks Keep You Warm Without Sacrificing Style",
+          "url": "https://www.elle.com/fashion/shopping/a74526885/how-to-layer-for-fall-winter-outfits/",
+          "source": "Elle",
           "date": "2026-11-29"
         },
         {
-          "title": "Knee-High Boots and Jeans Are a Classic Combo—Here’s How to Style Them",
-          "url": "https://www.elle.com/fashion/shopping/a74483184/how-to-style-knee-high-boots-with-jeans-outfits/",
-          "source": "Elle",
-          "date": "2026-11-26"
+          "title": "JoJo Wears Maximalist Winter Ensemble Complete with Farrago Thalia Boots to Macy’s Day Parade",
+          "url": "https://wwd.com/footwear-news/shoe-trends/jojo-winter-ensemble-farrago-thalia-boots-macys-day-parade-1239468756/",
+          "source": "WWD",
+          "date": "2026-11-29"
         },
         {
-          "title": "Kristin Cavallari Is Leaving Her Laguna Beach Style Behind, But These Western Boots Are Staying",
-          "url": "https://www.refinery29.com/en-us/kristin-cavallari-lane-boots?utm_source=feed&utm_medium=rss",
-          "source": "Refinery29",
-          "date": "2026-11-12"
+          "title": "The Wolf Cut Is the Coolest Way to Make Layers Look Effortless",
+          "url": "https://www.elle.com/beauty/hair/a74482905/best-wolf-cut-hairstyles/",
+          "source": "Elle",
+          "date": "2026-11-29"
         }
       ]
     },
@@ -229,7 +259,7 @@
         "charcoal"
       ],
       "mentions": 2,
-      "change": null,
+      "change": "same",
       "articles": [
         {
           "title": "Olivia Colman Just Debuted Winter's Most Elegant Hair Transformation With a New Jet-Black Color",
@@ -254,7 +284,7 @@
         "lace"
       ],
       "mentions": 2,
-      "change": null,
+      "change": "same",
       "articles": [
         {
           "title": "Taylor Swift’s Black Lace Top Is on Sale Right Now",
@@ -282,7 +312,7 @@
         "tulle"
       ],
       "mentions": 2,
-      "change": null,
+      "change": "same",
       "articles": [
         {
           "title": "Amanda Seyfried Makes the Case for Fall Florals in a Sheer Carolina Herrera Dress",
@@ -311,7 +341,7 @@
         "wide leg"
       ],
       "mentions": 2,
-      "change": null,
+      "change": "same",
       "articles": [
         {
           "title": "What Shoes to Wear With Wide-Leg Pants This Winter, A Definitive Guide",
@@ -328,6 +358,37 @@
       ]
     },
     {
+      "id": "boots",
+      "name": "Tall and western boots",
+      "blurb": "Mentioned in 2 recent articles from Who What Wear and Refinery29.",
+      "colors": [],
+      "words": [
+        "knee boots",
+        "knee-high boots",
+        "tall boots",
+        "riding boots",
+        "slouchy boots",
+        "western boots",
+        "cowboy boots"
+      ],
+      "mentions": 2,
+      "change": "down",
+      "articles": [
+        {
+          "title": "Not Just Knee-High Boots—These Are the Winter 2026 Boot Trends to Know",
+          "url": "https://www.whowhatwear.com/fashion/shoes/winter-boot-trends-2026",
+          "source": "Who What Wear",
+          "date": "2026-11-29"
+        },
+        {
+          "title": "Kristin Cavallari Is Leaving Her Laguna Beach Style Behind, But These Western Boots Are Staying",
+          "url": "https://www.refinery29.com/en-us/kristin-cavallari-lane-boots?utm_source=feed&utm_medium=rss",
+          "source": "Refinery29",
+          "date": "2026-11-12"
+        }
+      ]
+    },
+    {
       "id": "90s",
       "name": "1990s minimalism",
       "blurb": "Mentioned in 2 recent articles from Glamour and Fashionista.",
@@ -339,7 +400,7 @@
         "minimalist"
       ],
       "mentions": 2,
-      "change": null,
+      "change": "same",
       "articles": [
         {
           "title": "Michelle Randolph Does '90s Winter Dressing the Right Way",
@@ -352,32 +413,6 @@
           "url": "https://fashionista.com/2026/11/2026-fashion-books-holiday-gifts",
           "source": "Fashionista",
           "date": "2026-11-18"
-        }
-      ]
-    },
-    {
-      "id": "sneakers",
-      "name": "Retro sneakers",
-      "blurb": "Mentioned in 2 recent articles from Harper's Bazaar and Who What Wear.",
-      "colors": [],
-      "words": [
-        "sneakers",
-        "trainers"
-      ],
-      "mentions": 2,
-      "change": null,
-      "articles": [
-        {
-          "title": "The Most Stylish Sneakers to Shop This Black Friday",
-          "url": "https://www.harpersbazaar.com/fashion/trends/a74491705/black-friday-sneaker-deals-2026/",
-          "source": "Harper's Bazaar",
-          "date": "2026-11-27"
-        },
-        {
-          "title": "Hurry! These 7 Trending Adidas Styles Are 40% Off for Cyber Monday",
-          "url": "https://www.whowhatwear.com/fashion/shoes/best-adidas-cyber-monday-deals-2026",
-          "source": "Who What Wear",
-          "date": "2026-11-29"
         }
       ]
     }
