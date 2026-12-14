@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-07T10:30:23.947Z",
+  "updated": "2026-12-14T11:02:32.884Z",
   "method": "news",
   "window_days": 45,
-  "articles_scanned": 159,
+  "articles_scanned": 157,
   "sources": [
     {
       "name": "Vogue",
@@ -39,79 +39,42 @@
   ],
   "trends": [
     {
-      "id": "knits",
-      "name": "Cozy knits",
-      "blurb": "Mentioned in 10 recent articles from Who What Wear, Vogue, Glamour and 1 more.",
-      "colors": [],
-      "words": [
-        "knit",
-        "knitwear",
-        "cashmere",
-        "cardigan",
-        "sweater",
-        "mohair",
-        "cable knit"
-      ],
-      "mentions": 10,
-      "change": "same",
-      "articles": [
-        {
-          "title": "I’ve Never Seen High-Street Cashmere Look This Expensive—19 Zara, H&M and COS Buys That Blew My Mind",
-          "url": "https://www.whowhatwear.com/fashion/shopping/best-hm-zara-cos-cashmere-buys",
-          "source": "Who What Wear",
-          "date": "2026-12-07"
-        },
-        {
-          "title": "Kim Kardashian’s ‘Cashmere Brown’ Hair Is the Ultimate Winter Brunette",
-          "url": "https://www.vogue.com/article/kim-kardashian-cashmere-brown-hair-2026-12-05",
-          "source": "Vogue",
-          "date": "2026-12-05"
-        },
-        {
-          "title": "Wait, Sabrina Carpenter's V-Neck Sweater Styling Trick Is Actually Genius",
-          "url": "https://www.whowhatwear.com/fashion/celebrity-style/sabrina-carpenter-dior-show-sweater-and-fishnets-outfit",
-          "source": "Who What Wear",
-          "date": "2026-12-05"
-        }
-      ]
-    },
-    {
       "id": "denim",
       "name": "Denim",
-      "blurb": "Mentioned in 9 recent articles from Who What Wear, Glamour, Vogue and 1 more.",
+      "blurb": "Mentioned in 8 recent articles from Who What Wear, Glamour, Elle and 2 more.",
       "colors": [],
       "words": [
         "denim",
         "jeans",
         "double denim"
       ],
-      "mentions": 9,
+      "mentions": 8,
       "change": "same",
       "articles": [
         {
-          "title": "Wondering How to Spot an It Girl in 2027? She’ll Be Wearing Jeans in One Of These Colours",
-          "url": "https://www.whowhatwear.com/fashion/trends/jeans-colour-trends-winter-2026",
+          "title": "Fashion People Aren't Wearing Just Any Coat With Jeans—These Are the Trends They're Choosing",
+          "url": "https://www.whowhatwear.com/fashion/denim/best-coats-to-wear-with-jeans",
           "source": "Who What Wear",
-          "date": "2026-12-06"
+          "date": "2026-12-13"
         },
         {
-          "title": "A Brown Jacket With Jeans Is a Combo That Never Gets Old—Here's 5 Ways to Wear It",
-          "url": "https://www.glamour.com/story/a-brown-jacket-with-jeans-outfit-ideas",
+          "title": "Wear Flare Jeans With These Boots for a Very ’70s-Inspired Winter",
+          "url": "https://www.glamour.com/story/wear-flare-jeans-with-these-boots-for-a-very-70s-inspired-winter",
           "source": "Glamour",
-          "date": "2026-12-05"
+          "date": "2026-12-13"
         },
         {
-          "title": "Gwyneth Paltrow Has a Surprisingly Cool Trick for Making Jeans and a Jumper Look Expensive",
-          "url": "https://www.whowhatwear.com/fashion/celebrity-style/gwyneth-paltrow-zip-up-cardigan-belt-outfit-2026",
-          "source": "Who What Wear",
-          "date": "2026-12-04"
+          "title": "How to Pull Off Sweatpant Jeans Like a Style Pro",
+          "url": "https://www.elle.com/fashion/shopping/a74534310/how-to-style-sweatpant-jeans-outfits/",
+          "source": "Elle",
+          "date": "2026-12-12"
         }
       ]
     },
     {
       "id": "brown",
       "name": "Chocolate and espresso browns",
-      "blurb": "Mentioned in 4 recent articles from Glamour and Vogue.",
+      "blurb": "Mentioned in 4 recent articles from Who What Wear, Vogue, Elle and 1 more.",
       "colors": [
         "Brown"
       ],
@@ -123,54 +86,161 @@
         "chocolate"
       ],
       "mentions": 4,
-      "change": "new",
+      "change": "same",
       "articles": [
         {
-          "title": "A Brown Jacket With Jeans Is a Combo That Never Gets Old—Here's 5 Ways to Wear It",
-          "url": "https://www.glamour.com/story/a-brown-jacket-with-jeans-outfit-ideas",
-          "source": "Glamour",
-          "date": "2026-12-05"
+          "title": "Italian Models Are Wearing Brown Trainers With This Winter Trouser Trend",
+          "url": "https://www.whowhatwear.com/fashion/celebrity-style/brown-trainer-trend-vittoria-ceretti-2026",
+          "source": "Who What Wear",
+          "date": "2026-12-13"
         },
         {
-          "title": "Kim Kardashian’s ‘Cashmere Brown’ Hair Is the Ultimate Winter Brunette",
-          "url": "https://www.vogue.com/article/kim-kardashian-cashmere-brown-hair-2026-12-05",
+          "title": "Goodbye, Blonde! How Bella Hadid Went Chocolate Suede Brunette",
+          "url": "https://www.vogue.com/article/bella-hadid-chocolate-suede-brunette",
           "source": "Vogue",
-          "date": "2026-12-05"
+          "date": "2026-12-12"
         },
         {
-          "title": "Molten Brunette Is This Winter’s Most Luxurious Hair Color Trend",
-          "url": "https://www.vogue.com/article/molten-brunette-hair-2026",
-          "source": "Vogue",
-          "date": "2026-12-06"
+          "title": "The Best Chocolate Brown Coats to Shop for a Richer Take on Winter Outerwear",
+          "url": "https://www.elle.com/fashion/shopping/a74623902/best-chocolate-brown-coats-trend/",
+          "source": "Elle",
+          "date": "2026-12-11"
         }
       ]
     },
     {
-      "id": "teal",
-      "name": "Teal and turquoise",
-      "blurb": "Mentioned in 3 recent articles from Elle, Glamour and Refinery29.",
-      "colors": [
-        "Teal"
-      ],
+      "id": "knits",
+      "name": "Cozy knits",
+      "blurb": "Mentioned in 4 recent articles from Glamour, Who What Wear, Harper's Bazaar and 1 more.",
+      "colors": [],
       "words": [
-        "teal",
-        "turquoise",
-        "aqua"
+        "knit",
+        "knitwear",
+        "cashmere",
+        "cardigan",
+        "sweater",
+        "mohair",
+        "cable knit"
+      ],
+      "mentions": 4,
+      "change": "down",
+      "articles": [
+        {
+          "title": "Gwyneth Paltrow’s Easy Styling Hack Makes a Sweater and Jeans Look Extra Chic",
+          "url": "https://www.glamour.com/story/gwyneth-paltrow-easy-styling-hack-belted-sweater-jeans",
+          "source": "Glamour",
+          "date": "2026-12-09"
+        },
+        {
+          "title": "I’m An Accessories Obsessed Shopping Editor—39 Items I’d Gladly Give (or Receive) This Season",
+          "url": "https://www.whowhatwear.com/fashion/shopping/best-accessories-gift-guide-december-2026",
+          "source": "Who What Wear",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "Gifts Under $100 That Look More Expensive Than They Are",
+          "url": "https://www.harpersbazaar.com/fashion/trends/g4452/gifts-under-100/",
+          "source": "Harper's Bazaar",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "plaid",
+      "name": "Plaid and checks",
+      "blurb": "Mentioned in 4 recent articles from Who What Wear, Harper's Bazaar, Elle and 1 more.",
+      "colors": [],
+      "words": [
+        "plaid",
+        "tartan",
+        "check",
+        "checked",
+        "houndstooth",
+        "gingham"
+      ],
+      "mentions": 4,
+      "change": "new",
+      "articles": [
+        {
+          "title": "Before You Try This Growing Denim Trend, Check Out How It Girls Wear It First",
+          "url": "https://www.whowhatwear.com/fashion/trends/loose-jeans-outfit-ideas-2027",
+          "source": "Who What Wear",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "Princess Kate Is So Festive in a Red-and-Green Tartan Coatdress at Her Annual “Together at Christmas” Carol Service",
+          "url": "https://www.harpersbazaar.com/celebrity/latest/a74666085/kate-middleton-together-at-christmas-carol-service-2026-outfit-tartan-coatdress-photos/",
+          "source": "Harper's Bazaar",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "How Princess Charlotte’s ‘Together at Christmas’ Outfit Nodded to One of Her Favorite Hobbies",
+          "url": "https://www.elle.com/culture/celebrities/a74678714/princess-charlotte-together-at-christmas-outfit-brooch-meaning/",
+          "source": "Elle",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "fur",
+      "name": "Faux fur and shearling",
+      "blurb": "Mentioned in 3 recent articles from Elle, Glamour and Refinery29.",
+      "colors": [],
+      "words": [
+        "faux fur",
+        "shearling",
+        "fur coat",
+        "teddy coat",
+        "fur collar"
+      ],
+      "mentions": 3,
+      "change": "up",
+      "articles": [
+        {
+          "title": "Faux Fur Bags Are the Cozy Statement Accessory to Carry Now",
+          "url": "https://www.elle.com/fashion/shopping/a74406243/best-faux-fur-bags-trend/",
+          "source": "Elle",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "How to Style a Faux-Fur Coat Like a Cool Girl for Winter 2026",
+          "url": "https://www.glamour.com/story/how-to-style-faux-fur-coat",
+          "source": "Glamour",
+          "date": "2026-12-10"
+        },
+        {
+          "title": "2027 Winter Coat Trends — From Faux Fur To Leather Trenches — That Are The Outfit",
+          "url": "https://www.refinery29.com/en-us/best-winter-jackets-for-women?utm_source=feed&utm_medium=rss",
+          "source": "Refinery29",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "90s",
+      "name": "1990s minimalism",
+      "blurb": "Mentioned in 3 recent articles from Who What Wear, Harper's Bazaar and Refinery29.",
+      "colors": [],
+      "words": [
+        "'90s",
+        "1990s",
+        "minimalism",
+        "minimalist"
       ],
       "mentions": 3,
       "change": "new",
       "articles": [
         {
-          "title": "These Aqua Splash Finds Bring Pantone’s 2027 Color of the Year Into Your Closet, Vanity, and Home",
-          "url": "https://www.elle.com/fashion/a74601924/aqua-splash-pantone-color-2027-fashion-beauty/",
-          "source": "Elle",
-          "date": "2026-12-04"
+          "title": "H&M Has Already Perfected My 2027 Wardrobe—19 Minimalist Buys That Could Pass for Designer",
+          "url": "https://www.whowhatwear.com/fashion/shopping/hm-new-in-december-2026",
+          "source": "Who What Wear",
+          "date": "2026-12-12"
         },
         {
-          "title": "Pantone Color of the Year 2027: How to Style ‘Aqua Splash’ This Winter",
-          "url": "https://www.glamour.com/story/pantone-color-of-the-year-2027-how-to-style-aqua-splash-this-winter",
-          "source": "Glamour",
-          "date": "2026-12-01"
+          "title": "Duchess Meghan Brings a Bit of Her Montecito Style to a Dinner in Rome",
+          "url": "https://www.harpersbazaar.com/celebrity/latest/a74663366/meghan-markle-winter-whites-outfit-rome-dinner-preppy-street-style-photos/",
+          "source": "Harper's Bazaar",
+          "date": "2026-12-10"
         },
         {
           "title": "Pantone’s Color Of The Year Goes Best With These Trendy Shades",
@@ -181,111 +251,40 @@
       ]
     },
     {
-      "id": "animal",
-      "name": "Animal print",
-      "blurb": "Mentioned in 3 recent articles from Glamour, Vogue and Refinery29.",
+      "id": "leather",
+      "name": "Leather",
+      "blurb": "Mentioned in 3 recent articles from Elle, Harper's Bazaar and Refinery29.",
       "colors": [],
       "words": [
-        "leopard",
-        "animal print",
-        "zebra",
-        "snakeskin",
-        "cow print"
+        "leather"
       ],
       "mentions": 3,
       "change": "new",
       "articles": [
         {
-          "title": "Purple & Zebra Print Is Winter 2026’s Coolest Styling Hack",
-          "url": "https://www.glamour.com/story/purple-and-zebra-print-trend",
-          "source": "Glamour",
-          "date": "2026-12-02"
+          "title": "Zendaya and Timothée Chalamet Coordinate in Edgy Leather Looks for the Dune: Part Three Press Tour",
+          "url": "https://www.elle.com/culture/celebrities/a74684175/zendaya-timothee-chalamet-leather-outfits-london-dune-photos/",
+          "source": "Elle",
+          "date": "2026-12-12"
         },
         {
-          "title": "Dakota Johnson Does the Viral Opera Coat Her Way",
-          "url": "https://www.vogue.com/article/dakota-johnson-does-the-viral-opera-coat-her-way-2026-12-06",
-          "source": "Vogue",
-          "date": "2026-12-06"
-        },
-        {
-          "title": "Zara’s New Arrivals Have The Best Winter Coats, Holiday Dresses & Festive Bags",
-          "url": "https://www.refinery29.com/en-us/best-zara-new-arrivals?utm_source=feed&utm_medium=rss",
-          "source": "Refinery29",
-          "date": "2026-11-23"
-        }
-      ]
-    },
-    {
-      "id": "layering",
-      "name": "Layering",
-      "blurb": "Mentioned in 3 recent articles from Harper's Bazaar, Glamour and Refinery29.",
-      "colors": [],
-      "words": [
-        "layering",
-        "layered"
-      ],
-      "mentions": 3,
-      "change": "same",
-      "articles": [
-        {
-          "title": "Margot Robbie’s Square-Toe Chanel Heels Are the Highlight of Her Look",
-          "url": "https://www.harpersbazaar.com/celebrity/latest/a74603461/margot-robbie-square-toe-chanel-heels-wuthering-heights-london-screening-photos/",
+          "title": "Zendaya and Timothée Chalamet’s Matching Dune Looks Prove Double the Leather, Double the Fun",
+          "url": "https://www.harpersbazaar.com/celebrity/latest/a74684155/zendaya-timothee-chalamet-matching-black-leather-looks-photos/",
           "source": "Harper's Bazaar",
-          "date": "2026-12-03"
+          "date": "2026-12-12"
         },
         {
-          "title": "How to Wear a Sweater Over a Dress for an Editorial Look This Winter",
-          "url": "https://www.glamour.com/story/how-to-wear-a-sweater-over-a-dress-style-tips",
-          "source": "Glamour",
-          "date": "2026-12-03"
-        },
-        {
-          "title": "The Best Cardigans For A Cozy Off Campus-esque Fall & Winter",
-          "url": "https://www.refinery29.com/en-us/cardigan-sweaters?utm_source=feed&utm_medium=rss",
+          "title": "2027 Winter Coat Trends — From Faux Fur To Leather Trenches — That Are The Outfit",
+          "url": "https://www.refinery29.com/en-us/best-winter-jackets-for-women?utm_source=feed&utm_medium=rss",
           "source": "Refinery29",
-          "date": "2026-11-23"
-        }
-      ]
-    },
-    {
-      "id": "wideleg",
-      "name": "Wide and barrel-leg pants",
-      "blurb": "Mentioned in 3 recent articles from Refinery29.",
-      "colors": [],
-      "words": [
-        "barrel jeans",
-        "barrel-leg",
-        "horseshoe jeans",
-        "wide-leg",
-        "wide leg"
-      ],
-      "mentions": 3,
-      "change": "up",
-      "articles": [
-        {
-          "title": "Lululemon’s Cyber Monday Sale Is On—And So Good",
-          "url": "https://www.refinery29.com/en-us/lululemon-black-friday-deals-2026?utm_source=feed&utm_medium=rss",
-          "source": "Refinery29",
-          "date": "2026-11-30"
-        },
-        {
-          "title": "These Pull-On Pants Are Trending—And 50% Off This Weekend",
-          "url": "https://www.refinery29.com/en-us/pull-on-pants-sale?utm_source=feed&utm_medium=rss",
-          "source": "Refinery29",
-          "date": "2026-11-27"
-        },
-        {
-          "title": "Zara’s New Arrivals Have The Best Winter Coats, Holiday Dresses & Festive Bags",
-          "url": "https://www.refinery29.com/en-us/best-zara-new-arrivals?utm_source=feed&utm_medium=rss",
-          "source": "Refinery29",
-          "date": "2026-11-23"
+          "date": "2026-12-04"
         }
       ]
     },
     {
       "id": "burgundy",
       "name": "Burgundy and oxblood",
-      "blurb": "Mentioned in 2 recent articles from Glamour and Harper's Bazaar.",
+      "blurb": "Mentioned in 2 recent articles from Who What Wear and Elle.",
       "colors": [
         "Burgundy"
       ],
@@ -297,76 +296,95 @@
         "wine red"
       ],
       "mentions": 2,
-      "change": "new",
+      "change": "same",
       "articles": [
         {
-          "title": "Burgundy Shoes Are the It-Girl Staple You’ll Be Wearing All Winter Long",
-          "url": "https://www.glamour.com/story/burgundy-shoes-are-all-the-rage-for-winter-and-these-are-our-favorites",
-          "source": "Glamour",
-          "date": "2026-12-06"
-        },
-        {
-          "title": "Princess Kate Kicks Off the Holiday Season in a Burgundy McQueen Coatdress",
-          "url": "https://www.harpersbazaar.com/celebrity/latest/a74614107/kate-middleton-royal-naval-air-station-yeovilton-visit-burgundy-alexander-mcqueen-coatdress-photos/",
-          "source": "Harper's Bazaar",
-          "date": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "cream",
-      "name": "Winter white and cream",
-      "blurb": "Mentioned in 2 recent articles from Who What Wear and Refinery29.",
-      "colors": [
-        "Cream",
-        "White"
-      ],
-      "words": [
-        "winter white",
-        "cream",
-        "ivory",
-        "ecru"
-      ],
-      "mentions": 2,
-      "change": "new",
-      "articles": [
-        {
-          "title": "This $59 French Eye Cream Claims to Make Skin Look 4 Years Younger in 28 Days, so I Put It to the Test",
-          "url": "https://www.whowhatwear.com/beauty/skin/beau-domaine-eye-contour-review",
+          "title": "Burgundy Will Always Be In Fashion, But People With Taste Know These Colours Are Far Cooler for 2027",
+          "url": "https://www.whowhatwear.com/fashion/trends/is-burgundy-still-in-fashion-2027",
           "source": "Who What Wear",
-          "date": "2026-12-06"
+          "date": "2026-12-14"
         },
         {
-          "title": "Lululemon’s Cyber Monday Sale Is On—And So Good",
-          "url": "https://www.refinery29.com/en-us/lululemon-black-friday-deals-2026?utm_source=feed&utm_medium=rss",
-          "source": "Refinery29",
-          "date": "2026-11-30"
+          "title": "How Princess Charlotte’s ‘Together at Christmas’ Outfit Nodded to One of Her Favorite Hobbies",
+          "url": "https://www.elle.com/culture/celebrities/a74678714/princess-charlotte-together-at-christmas-outfit-brooch-meaning/",
+          "source": "Elle",
+          "date": "2026-12-11"
         }
       ]
     },
     {
-      "id": "metallic",
-      "name": "Metallics",
-      "blurb": "Mentioned in 2 recent articles from Elle and Refinery29.",
+      "id": "grey",
+      "name": "Grey and charcoal",
+      "blurb": "Mentioned in 2 recent articles from Who What Wear and Harper's Bazaar.",
       "colors": [
-        "Silver",
-        "Gold"
+        "Grey"
       ],
       "words": [
-        "metallic",
-        "silver",
-        "chrome",
-        "lamé",
-        "lame"
+        "grey",
+        "gray",
+        "charcoal"
       ],
       "mentions": 2,
       "change": "new",
       "articles": [
         {
-          "title": "Selena Gomez’s ‘Smoky Lavender Chrome’ Nails Are the Holiday Manicure Inspiration of Our Dreams",
-          "url": "https://www.elle.com/beauty/makeup-skin-care/a74604092/selena-gomez-smoky-lavender-chrome-nails/",
-          "source": "Elle",
-          "date": "2026-12-03"
+          "title": "Not Black, Not Gray—the New Legging Trend That Will Be Everywhere in 2027",
+          "url": "https://www.whowhatwear.com/fashion/celebrity-style/plaid-leggings-trend-rosie-huntington-whiteley-2026",
+          "source": "Who What Wear",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "The 10 Best Celebrity Red Carpet Hair Moments of the Year",
+          "url": "https://www.harpersbazaar.com/beauty/hair/a74630651/best-celebrity-hair-trends-2026/",
+          "source": "Harper's Bazaar",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "suede",
+      "name": "Suede",
+      "blurb": "Mentioned in 2 recent articles from Vogue and Harper's Bazaar.",
+      "colors": [],
+      "words": [
+        "suede"
+      ],
+      "mentions": 2,
+      "change": "new",
+      "articles": [
+        {
+          "title": "Goodbye, Blonde! How Bella Hadid Went Chocolate Suede Brunette",
+          "url": "https://www.vogue.com/article/bella-hadid-chocolate-suede-brunette",
+          "source": "Vogue",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Blake Lively Matches Her Coat to Her Bag for a Suede-on-Suede Look",
+          "url": "https://www.harpersbazaar.com/celebrity/latest/a74684621/blake-lively-winter-naked-dressing-suede-staples-new-york-city-street-style-photos/",
+          "source": "Harper's Bazaar",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "funnel",
+      "name": "Funnel and turtlenecks",
+      "blurb": "Mentioned in 2 recent articles from Glamour and Refinery29.",
+      "colors": [],
+      "words": [
+        "funnel neck",
+        "funnel-neck",
+        "turtleneck",
+        "mock neck"
+      ],
+      "mentions": 2,
+      "change": "new",
+      "articles": [
+        {
+          "title": "How to Style a Black Turtleneck With Every Winter Trend in Your Closet",
+          "url": "https://www.glamour.com/story/how-to-style-a-black-turtleneck",
+          "source": "Glamour",
+          "date": "2026-12-13"
         },
         {
           "title": "Whoa! The Savings On Affordable Jewelry Are Still Going Strong, Thanks To Mejuri",
@@ -377,56 +395,32 @@
       ]
     },
     {
-      "id": "fur",
-      "name": "Faux fur and shearling",
-      "blurb": "Mentioned in 2 recent articles from Vogue and Glamour.",
+      "id": "hats",
+      "name": "Hats and hoods",
+      "blurb": "Mentioned in 2 recent articles from Harper's Bazaar and Refinery29.",
       "colors": [],
       "words": [
-        "faux fur",
-        "shearling",
-        "fur coat",
-        "teddy coat",
-        "fur collar"
-      ],
-      "mentions": 2,
-      "change": "down",
-      "articles": [
-        {
-          "title": "Meghan Markle Takes Her Holiday Wardrobe on a Roman Holiday",
-          "url": "https://www.vogue.com/article/meghan-markle-takes-her-holiday-wardrobe-on-a-roman-holiday-2026-12-06",
-          "source": "Vogue",
-          "date": "2026-12-06"
-        },
-        {
-          "title": "The 5 Winter Fashion Trends Taking Over This Season",
-          "url": "https://www.glamour.com/story/2026-fashion-trends",
-          "source": "Glamour",
-          "date": "2026-12-02"
-        }
-      ]
-    },
-    {
-      "id": "velvet",
-      "name": "Velvet",
-      "blurb": "Mentioned in 2 recent articles from Harper's Bazaar and Glamour.",
-      "colors": [],
-      "words": [
-        "velvet"
+        "beanie",
+        "balaclava",
+        "trapper hat",
+        "headscarf",
+        "hats",
+        "hat"
       ],
       "mentions": 2,
       "change": "new",
       "articles": [
         {
-          "title": "Taylor Swift’s Hair Bow Is the Perfect Holiday Hair Accessory",
-          "url": "https://www.harpersbazaar.com/beauty/hair/a74613009/taylor-swifts-hair-bow/",
+          "title": "Amal Clooney Is So Posh in a Pillbox Hat and Gucci Skirt Suit for a Meeting With the Pope",
+          "url": "https://www.harpersbazaar.com/celebrity/latest/a74679832/amal-george-clooney-pope-meeting-rome-gucci-skirt-suit-pillbox-hat-photos/",
           "source": "Harper's Bazaar",
-          "date": "2026-12-04"
+          "date": "2026-12-11"
         },
         {
-          "title": "The 5 Winter Fashion Trends Taking Over This Season",
-          "url": "https://www.glamour.com/story/2026-fashion-trends",
-          "source": "Glamour",
-          "date": "2026-12-02"
+          "title": "Cozy Gifts Are The Best— These Cuddly Lululemon Presents Are Bound To Sell Out First",
+          "url": "https://www.refinery29.com/en-us/lululemon-cozy-gifts-winter-essentials?utm_source=feed&utm_medium=rss",
+          "source": "Refinery29",
+          "date": "2026-12-01"
         }
       ]
     }
